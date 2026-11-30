@@ -88,6 +88,18 @@ export default async function SettingsAdmin({ searchParams }: PageProps<"/admin/
             label="Mostrar la web en Google"
             hint="Google tarda de unos días a unas semanas en aparecer. Solo afecta a tripcelona.com, nunca a las vistas previas."
           />
+          <Input
+            label="Código de Google Search Console"
+            name="verify_google"
+            defaultValue={s.verification.google ?? ""}
+            hint="Search Console → Añadir propiedad → Prefijo de URL → Etiqueta HTML. Pega la etiqueta entera o solo el código."
+          />
+          <Input
+            label="Código de Bing Webmaster Tools"
+            name="verify_bing"
+            defaultValue={s.verification.bing ?? ""}
+            hint="Opcional. Mismo método: etiqueta HTML (msvalidate.01)."
+          />
         </SettingsRow>
         <SettingsRow label="Aviso en la web" description="Una franja encima de la cabecera.">
           <Switch

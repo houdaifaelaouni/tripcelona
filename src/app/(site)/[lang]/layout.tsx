@@ -8,7 +8,7 @@ import { SiteBanner } from "@/components/layout/site-banner";
 import { SiteMotion } from "@/components/motion/site-motion";
 import { TrackingLoader } from "@/components/tracking/tracking-loader";
 import { isLocale, locales } from "@/lib/i18n/config";
-import { indexingEnabled } from "@/lib/settings";
+import { getSiteSettings, indexingEnabled } from "@/lib/settings";
 import { baseMetadata, RootDocument, rootViewport } from "../../root-shared";
 
 export const viewport = rootViewport;
@@ -20,10 +20,15 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
+  const { verification } = await getSiteSettings();
   return {
     ...baseMetadata(lang),
     // Pre-launch and previews stay out of search until indexing is switched on.
     robots: (await indexingEnabled()) ? undefined : { index: false, follow: false },
+    verification: {
+      google: verification.google ?? undefined,
+      other: verification.bing ? { "msvalidate.01": verification.bing } : undefined,
+    },
   };
 }
 

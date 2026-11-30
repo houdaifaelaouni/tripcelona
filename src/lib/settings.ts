@@ -32,7 +32,16 @@ export type SiteSettings = {
   legal: { titular: string | null; nif: string | null; domicilio: string | null };
   /** Owner's "show the site on Google" switch; see indexingEnabled(). */
   allowIndexing: boolean;
+  /** Search Console / Bing Webmaster ownership codes (meta-tag method). */
+  verification: { google: string | null; bing: string | null };
 };
+
+/** Accepts the bare code or the whole `<meta … content="…">` tag Google/Bing hand out. */
+export function verificationCode(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  const code = (raw.match(/content=["']([^"']+)["']/)?.[1] ?? raw).trim();
+  return /^[\w-]{10,100}$/.test(code) ? code : null;
+}
 
 const digits = (s: string) => s.replace(/[^\d+]/g, "");
 
@@ -79,6 +88,10 @@ export function settingsFromRows(rows: { key: string; value: unknown }[]): SiteS
     meetingPoint: str("meeting_point") ?? site.meetingPoint,
     legal: { titular: legalStr("titular"), nif: legalStr("nif"), domicilio: legalStr("domicilio") },
     allowIndexing: v.get("allow_indexing") === true,
+    verification: {
+      google: verificationCode((v.get("search_verification") as Record<string, unknown>)?.google),
+      bing: verificationCode((v.get("search_verification") as Record<string, unknown>)?.bing),
+    },
   };
 }
 
