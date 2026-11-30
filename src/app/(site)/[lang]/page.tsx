@@ -14,7 +14,9 @@ import { ContactSection } from "@/components/home/sections";
 import { Testimonials } from "@/components/home/testimonials";
 import { getApprovedReviews, getPublishedFaqs } from "@/lib/content/queries";
 import { createT } from "@/lib/i18n/translate";
-import { alternatesFor } from "@/lib/i18n/seo";
+import { pageMeta } from "@/lib/i18n/seo";
+import { JsonLd } from "@/components/seo/json-ld";
+import { organizationJsonLd, websiteJsonLd } from "@/lib/seo/json-ld";
 import { isLocale } from "@/lib/i18n/config";
 import { notFound } from "next/navigation";
 import { destinations } from "@/lib/site";
@@ -31,11 +33,10 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
   if (!isLocale(lang)) return {};
   const t = createT(lang);
   const { home } = await getSiteContent();
-  return {
+  return pageMeta(lang, "/", {
     title: t(home.seoTitle),
     description: t(home.seoDescription),
-    alternates: alternatesFor("/", lang),
-  };
+  });
 }
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
@@ -65,6 +66,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
+      <JsonLd data={[organizationJsonLd(site), websiteJsonLd(locale)]} />
       <AnnouncementBar next={next} locale={locale} />
       <LandingHero
         locale={locale}

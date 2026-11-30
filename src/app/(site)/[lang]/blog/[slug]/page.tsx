@@ -12,7 +12,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { getContentSlugs, getPostBySlug } from "@/lib/content/queries";
 import { blogPostingJsonLd, breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import { createT } from "@/lib/i18n/translate";
-import { alternatesFor } from "@/lib/i18n/seo";
+import { pageMeta } from "@/lib/i18n/seo";
 import { isLocale, localizePath } from "@/lib/i18n/config";
 import { INTL } from "@/lib/tours/format";
 
@@ -29,18 +29,13 @@ export async function generateMetadata({
   if (!isLocale(lang)) notFound();
   const post = await getPostBySlug(slug, lang);
   if (!post) notFound();
-  return {
+  return pageMeta(lang, `/blog/${post.slug}`, {
     title: post.seoTitle ?? post.title,
-    description: post.seoDescription ?? post.excerpt ?? undefined,
-    alternates: alternatesFor(`/blog/${post.slug}`, lang),
-    openGraph: {
-      type: "article",
-      title: post.seoTitle ?? post.title,
-      url: localizePath(`/blog/${post.slug}`, lang),
-      publishedTime: post.publishedAt ?? undefined,
-      images: post.cover ? [{ url: post.cover.url, alt: post.cover.alt }] : undefined,
-    },
-  };
+    description: post.seoDescription ?? post.excerpt,
+    image: post.cover,
+    type: "article",
+    publishedTime: post.publishedAt,
+  });
 }
 
 /**
@@ -72,7 +67,7 @@ async function PostPageBody({ params }: { params: PageProps<"/[lang]/blog/[slug]
       <div className="mx-auto max-w-3xl">
         <JsonLd
           data={[
-            blogPostingJsonLd(post),
+            blogPostingJsonLd(post, locale),
             breadcrumbJsonLd([
               { name: t("Inicio"), path: localizePath("/", locale) },
               { name: t("Blog"), path: localizePath("/blog", locale) },

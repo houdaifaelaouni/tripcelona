@@ -1,5 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
+import { indexingAllowed } from "@/lib/seo/site-url";
 import { site } from "@/lib/site";
 import { createPublicClient } from "@/lib/supabase/public";
 
@@ -29,6 +30,8 @@ export type SiteSettings = {
   meetingPoint: string;
   /** Owner identity for the legal pages (LSSI-CE art. 10). */
   legal: { titular: string | null; nif: string | null; domicilio: string | null };
+  /** Owner's "show the site on Google" switch; see indexingEnabled(). */
+  allowIndexing: boolean;
 };
 
 const digits = (s: string) => s.replace(/[^\d+]/g, "");
@@ -75,6 +78,7 @@ export function settingsFromRows(rows: { key: string; value: unknown }[]): SiteS
     quoteNote: str("quote_note"),
     meetingPoint: str("meeting_point") ?? site.meetingPoint,
     legal: { titular: legalStr("titular"), nif: legalStr("nif"), domicilio: legalStr("domicilio") },
+    allowIndexing: v.get("allow_indexing") === true,
   };
 }
 
@@ -89,6 +93,17 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     return settingsFromRows([]);
   }
   return settingsFromRows(data ?? []);
+}
+
+/**
+ * Whether search engines may index the site: the NEXT_PUBLIC_ALLOW_INDEXING env flag, or the
+ * owner's switch in Ajustes. The switch only counts on the production deploy, so previews
+ * never get indexed.
+ */
+export async function indexingEnabled(): Promise<boolean> {
+  if (indexingAllowed()) return true;
+  if (process.env.VERCEL_ENV !== "production") return false;
+  return (await getSiteSettings()).allowIndexing;
 }
 
 export function whatsappLink(settings: SiteSettings, message?: string): string {

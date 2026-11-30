@@ -17,7 +17,7 @@ import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import { getSiteSettings } from "@/lib/settings";
 import { getPublishedTours } from "@/lib/tours/queries";
 import { createT } from "@/lib/i18n/translate";
-import { alternatesFor } from "@/lib/i18n/seo";
+import { pageMeta } from "@/lib/i18n/seo";
 import { isLocale, localizePath, type Locale } from "@/lib/i18n/config";
 import { notFound } from "next/navigation";
 import { Illustration } from "@/components/illustrations/illustration";
@@ -29,15 +29,14 @@ export async function generateMetadata({
   if (!isLocale(lang)) return {};
   const t = createT(lang);
   const page = await getPageBySlug("sobre-nosotros", lang);
-  return {
+  return pageMeta(lang, "/sobre-nosotros", {
     title: page?.seoTitle ?? t("Sobre nosotros"),
     description:
       page?.seoDescription ??
       t(
         "Tripcelona organiza excursiones y viajes para grandes grupos desde Barcelona, con logística, transporte y soporte local.",
       ),
-    alternates: alternatesFor("/sobre-nosotros", lang),
-  };
+  });
 }
 
 const trust = [

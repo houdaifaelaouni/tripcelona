@@ -1,37 +1,52 @@
+import { localizePath, type Locale } from "@/lib/i18n/config";
+import type { SiteSettings } from "@/lib/settings";
 import { site } from "@/lib/site";
 import type { TourDetail } from "@/lib/tours/types";
 import { siteUrl } from "./site-url";
 
 type Json = Record<string, unknown>;
 
-export function organizationJsonLd(): Json {
+const ORG_ID = () => `${siteUrl()}/#organization`;
+
+/** Brand entity for Google's knowledge panel and AI answers; contact data comes from Ajustes. */
+export function organizationJsonLd(s: SiteSettings): Json {
+  const sameAs = Object.values(s.socials);
   return {
     "@context": "https://schema.org",
     "@type": "TravelAgency",
+    "@id": ORG_ID(),
     name: site.name,
     url: siteUrl(),
-    telephone: site.phoneDisplay.replace(/\s/g, ""),
-    // TODO(PO): logo URL and legal address once supplied.
-    areaServed: "Cataluña",
+    logo: `${siteUrl()}/brand/tripcelona-logo.png`,
+    image: `${siteUrl()}/video/hero-poster.jpg`,
+    description: site.tagline,
+    telephone: s.phoneDisplay.replace(/\s/g, ""),
+    ...(s.email ? { email: s.email } : {}),
+    areaServed: { "@type": "AdministrativeArea", name: "Cataluña" },
+    ...(sameAs.length ? { sameAs } : {}),
   };
 }
 
-export function websiteJsonLd(): Json {
+export function websiteJsonLd(locale: Locale): Json {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: site.name,
-    url: siteUrl(),
-    inLanguage: "es",
+    url: `${siteUrl()}${localizePath("/", locale) === "/" ? "" : localizePath("/", locale)}`,
+    inLanguage: locale,
+    publisher: { "@id": ORG_ID() },
   };
 }
 
-/** TouristTrip with one Offer per upcoming departure (FR-28). No ratings: none are real yet. */
-export function tourJsonLd(tour: TourDetail): Json {
-  const url = `${siteUrl()}/excursiones/${tour.slug}`;
+/**
+ * TouristTrip with one Offer per upcoming departure (FR-28). Also typed Product, the type
+ * Google shows price snippets for. No ratings: none are real yet.
+ */
+export function tourJsonLd(tour: TourDetail, locale: Locale): Json {
+  const url = `${siteUrl()}${localizePath(`/excursiones/${tour.slug}`, locale)}`;
   return {
     "@context": "https://schema.org",
-    "@type": "TouristTrip",
+    "@type": ["TouristTrip", "Product"],
     name: tour.title,
     url,
     description: tour.seoDescription ?? tour.summary ?? undefined,
@@ -47,12 +62,15 @@ export function tourJsonLd(tour: TourDetail): Json {
           })),
         }
       : undefined,
-    provider: { "@type": "TravelAgency", name: site.name, url: siteUrl() },
+    inLanguage: locale,
+    brand: { "@type": "Brand", name: site.name },
+    provider: { "@id": ORG_ID() },
     offers: tour.departures.map((d) => ({
       "@type": "Offer",
       url,
       price: (d.priceCents / 100).toFixed(2),
       priceCurrency: "EUR",
+      seller: { "@id": ORG_ID() },
       availability:
         d.status === "open" && d.seatsLeft > 0
           ? "https://schema.org/InStock"
@@ -76,15 +94,18 @@ export function faqJsonLd(faqs: { question: string; answer: string }[]): Json | 
   };
 }
 
-export function blogPostingJsonLd(post: {
-  slug: string;
-  title: string;
-  excerpt: string | null;
-  seoDescription: string | null;
-  publishedAt: string | null;
-  updatedAt: string;
-  cover: { url: string } | null;
-}): Json {
+export function blogPostingJsonLd(
+  post: {
+    slug: string;
+    title: string;
+    excerpt: string | null;
+    seoDescription: string | null;
+    publishedAt: string | null;
+    updatedAt: string;
+    cover: { url: string } | null;
+  },
+  locale: Locale,
+): Json {
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -93,9 +114,10 @@ export function blogPostingJsonLd(post: {
     datePublished: post.publishedAt ?? undefined,
     dateModified: post.updatedAt,
     image: post.cover ? [post.cover.url] : undefined,
-    mainEntityOfPage: `${siteUrl()}/blog/${post.slug}`,
-    inLanguage: "es",
-    publisher: { "@type": "Organization", name: site.name, url: siteUrl() },
+    mainEntityOfPage: `${siteUrl()}${localizePath(`/blog/${post.slug}`, locale)}`,
+    inLanguage: locale,
+    author: { "@id": ORG_ID() },
+    publisher: { "@id": ORG_ID() },
   };
 }
 

@@ -9,7 +9,7 @@ import { getContentSlugs, getPageBySlug } from "@/lib/content/queries";
 import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import { getSiteSettings, legalTokens } from "@/lib/settings";
 import { createT } from "@/lib/i18n/translate";
-import { alternatesFor } from "@/lib/i18n/seo";
+import { pageMeta } from "@/lib/i18n/seo";
 import { isLocale, localizePath } from "@/lib/i18n/config";
 import { INTL } from "@/lib/tours/format";
 
@@ -26,12 +26,10 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/[slug]">):
   if (!isLocale(lang)) notFound();
   const page = await getPageBySlug(slug, lang);
   if (!page) notFound();
-  return {
+  return pageMeta(lang, `/${page.slug}`, {
     title: page.seoTitle ?? page.title,
     description: page.seoDescription ?? undefined,
-    alternates: alternatesFor(`/${page.slug}`, lang),
-    // Legal pages stay indexable (they were noindex on WordPress only by accident of the theme).
-  };
+  });
 }
 
 /**

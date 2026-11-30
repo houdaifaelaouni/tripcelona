@@ -78,6 +78,17 @@ export default async function SettingsAdmin({ searchParams }: PageProps<"/admin/
             />
           ))}
         </SettingsRow>
+        <SettingsRow
+          label="Google y buscadores"
+          description="Mientras esté apagado, la web pide a Google que no la muestre (robots.txt y noindex). Enciéndelo cuando la web esté lista para el público."
+        >
+          <Switch
+            name="allow_indexing"
+            defaultChecked={s.allowIndexing}
+            label="Mostrar la web en Google"
+            hint="Google tarda de unos días a unas semanas en aparecer. Solo afecta a tripcelona.com, nunca a las vistas previas."
+          />
+        </SettingsRow>
         <SettingsRow label="Aviso en la web" description="Una franja encima de la cabecera.">
           <Switch
             name="banner_active"

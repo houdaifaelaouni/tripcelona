@@ -55,6 +55,10 @@ const schema = z.object({
   legal_titular: text(200),
   legal_nif: text(20),
   legal_domicilio: text(300),
+  allow_indexing: z
+    .string()
+    .optional()
+    .transform((v) => v === "on"),
 });
 
 /** FR-86: owner edits contact data, socials, banner and legal identity. No deploy needed. */
@@ -86,6 +90,7 @@ export async function saveSettings(form: FormData) {
       key: "legal_identity",
       value: { titular: d.legal_titular, nif: d.legal_nif, domicilio: d.legal_domicilio },
     },
+    { key: "allow_indexing", value: d.allow_indexing },
   ];
   const db = await createClient();
   const { error } = await db.from("settings").upsert(rows as never, { onConflict: "key" });
