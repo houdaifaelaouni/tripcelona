@@ -14,6 +14,7 @@ import {
   ticketEmail,
   paymentFailedEmail,
   paymentRequestEmail,
+  reviewRequestEmail,
   type EmailContent,
   type EmailKind,
 } from "./templates";
@@ -53,6 +54,8 @@ type Options = {
   note?: string;
   refunded?: boolean;
   scope?: "departure" | "booking";
+  /** Google review link, required for "review_request". */
+  reviewUrl?: string;
 };
 
 /**
@@ -107,6 +110,10 @@ export async function sendBookingEmail(
       break;
     case "cancellation":
       content = cancellationEmail(booking, options.refunded ?? false, options.scope);
+      break;
+    case "review_request":
+      if (!options.reviewUrl) throw new Error("review_request needs options.reviewUrl");
+      content = reviewRequestEmail(booking, options.reviewUrl);
       break;
   }
 

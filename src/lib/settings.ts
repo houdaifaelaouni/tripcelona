@@ -7,7 +7,15 @@ import { createPublicClient } from "@/lib/supabase/public";
 /** Cache tag for public settings; the settings form calls updateTag(SETTINGS_TAG). */
 export const SETTINGS_TAG = "settings";
 
-export const SOCIAL_NETWORKS = ["instagram", "facebook", "tiktok", "youtube", "linkedin"] as const;
+export const SOCIAL_NETWORKS = [
+  "instagram",
+  "facebook",
+  "tiktok",
+  "youtube",
+  "linkedin",
+  "tripadvisor",
+  "google",
+] as const;
 export type SocialNetwork = (typeof SOCIAL_NETWORKS)[number];
 export const SOCIAL_LABELS: Record<SocialNetwork, string> = {
   instagram: "Instagram",
@@ -15,6 +23,8 @@ export const SOCIAL_LABELS: Record<SocialNetwork, string> = {
   tiktok: "TikTok",
   youtube: "YouTube",
   linkedin: "LinkedIn",
+  tripadvisor: "Tripadvisor",
+  google: "Google Maps",
 };
 
 export type SiteSettings = {
@@ -34,6 +44,8 @@ export type SiteSettings = {
   allowIndexing: boolean;
   /** Search Console / Bing Webmaster ownership codes (meta-tag method). */
   verification: { google: string | null; bing: string | null };
+  /** "Leave a review" link from Google Business Profile; the review email and QR point here. */
+  reviewUrl: string | null;
 };
 
 /** Accepts the bare code or the whole `<meta … content="…">` tag Google/Bing hand out. */
@@ -92,6 +104,7 @@ export function settingsFromRows(rows: { key: string; value: unknown }[]): SiteS
       google: verificationCode((v.get("search_verification") as Record<string, unknown>)?.google),
       bing: verificationCode((v.get("search_verification") as Record<string, unknown>)?.bing),
     },
+    reviewUrl: /^https:\/\/\S+$/.test(str("review_url") ?? "") ? str("review_url") : null,
   };
 }
 

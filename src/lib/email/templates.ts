@@ -21,7 +21,13 @@ export type EmailBooking = {
 
 export type EmailContent = { subject: string; html: string; text: string };
 export type EmailKind =
-  "confirmation" | "owner_alert" | "payment_failed" | "payment_request" | "cancellation" | "ticket";
+  | "confirmation"
+  | "owner_alert"
+  | "payment_failed"
+  | "payment_request"
+  | "cancellation"
+  | "ticket"
+  | "review_request";
 
 export function esc(value: string): string {
   return value
@@ -280,4 +286,25 @@ ${blocks}
     `Dudas: ${site.phoneDisplay}`,
   ].join("\n");
   return { subject: `Tu ticket ${b.reference}: ${b.tour.title}`, html, text };
+}
+
+/**
+ * Sent the day after the trip: thanks plus the Google review link. One button, no
+ * incentive (Google forbids rewarding reviews).
+ */
+export function reviewRequestEmail(b: EmailBooking, reviewUrl: string): EmailContent {
+  const first = b.customerName.trim().split(/\s+/)[0] || b.customerName;
+  return {
+    subject: `¿Qué tal ${b.tour.title}? Tu opinión nos ayuda mucho`,
+    html: layout(
+      "¿Qué tal la excursión?",
+      `<h1 style="font-size:22px;margin:0 0 8px">¡Gracias por venir, ${esc(first)}!</h1>
+<p>Esperamos que disfrutaras de <strong>${esc(b.tour.title)}</strong>.</p>
+<p>Somos una agencia pequeña de Barcelona y las reseñas en Google son lo que más nos ayuda a que otros viajeros nos encuentren. Solo te llevará 30 segundos.</p>
+<p><a href="${esc(reviewUrl)}" style="background:#003882;color:#ffffff;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold;display:inline-block">Dejar una reseña en Google</a></p>
+<p style="color:#545e67;font-size:13px">Thanks for travelling with us! If you have 30 seconds, a Google review helps us a lot. · Merci ! Un avis Google nous aide beaucoup. · Grazie! Una recensione su Google ci aiuta molto.</p>
+<p>Si algo no fue como esperabas, responde a este email y nos lo cuentas.</p>`,
+    ),
+    text: `¡Gracias por venir, ${first}!\n\nEsperamos que disfrutaras de ${b.tour.title}. Las reseñas en Google son lo que más nos ayuda a que otros viajeros nos encuentren. Solo te llevará 30 segundos:\n${reviewUrl}\n\nThanks for travelling with us! A Google review helps us a lot.\n\nSi algo no fue como esperabas, responde a este email y nos lo cuentas.`,
+  };
 }
