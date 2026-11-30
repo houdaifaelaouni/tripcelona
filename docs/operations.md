@@ -23,7 +23,7 @@ Environment Variables) and in each person's `.env.local`, never in git.
 
 | Service | What for | Who has access |
 | --- | --- | --- |
-| GitHub `houdaifaelaouni/tripcelona` | code, CI | `<owner>`, `<developer>` |
+| GitHub `tripcelona/tripcelona` (moved from `houdaifaelaouni/tripcelona` on 2026-11-30; Vercel deploys `main` from it) | code, CI | `<owner>`, `<developer>` |
 | Vercel | hosting, logs, domains | `<owner>`, `<developer>` |
 | Supabase | database, auth, storage, backups | `<owner>`, `<developer>` |
 | Redsys / bank portal | payments, refunds, terminal settings | `<owner>` |
