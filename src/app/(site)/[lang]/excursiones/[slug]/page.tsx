@@ -8,6 +8,7 @@ import {
   Mail,
   MapPin,
   Mountain,
+  Tag,
   Timer,
   X,
 } from "lucide-react";
@@ -416,6 +417,7 @@ function KeyFacts({ tour, locale }: { tour: TourDetail; locale: Locale }) {
   const t = createT(locale);
   const next = tour.departures[0];
   const minutes = tour.durationMinutes ?? (next ? departureMinutes(next) : null);
+  const price = tour.departures.find((d) => d.status === "open")?.priceCents ?? tour.priceFromCents;
   const facts = [
     { icon: MapPin, label: t("Zona"), value: tour.area },
     {
@@ -428,6 +430,11 @@ function KeyFacts({ tour, locale }: { tour: TourDetail; locale: Locale }) {
     { icon: Timer, label: t("Duración"), value: minutes ? formatDuration(minutes) : null },
     { icon: Mountain, label: t("Dificultad"), value: tour.difficulty ? t(tour.difficulty) : null },
     { icon: Bus, label: t("Salida desde"), value: "Estació del Nord, Barcelona" },
+    {
+      icon: Tag,
+      label: t("Precio por persona"),
+      value: price != null ? `${t("Desde")} ${formatPrice(price, locale)}` : null,
+    },
   ].filter((f): f is typeof f & { value: string } => Boolean(f.value));
 
   return (

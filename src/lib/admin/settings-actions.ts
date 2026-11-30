@@ -57,6 +57,7 @@ const schema = z.object({
   legal_domicilio: text(300),
   verify_google: text(300),
   verify_bing: text(300),
+  review_url: https,
   allow_indexing: z
     .string()
     .optional()
@@ -97,6 +98,7 @@ export async function saveSettings(form: FormData) {
       key: "search_verification",
       value: { google: verificationCode(d.verify_google), bing: verificationCode(d.verify_bing) },
     },
+    { key: "review_url", value: d.review_url ?? "" },
   ];
   const db = await createClient();
   const { error } = await db.from("settings").upsert(rows as never, { onConflict: "key" });

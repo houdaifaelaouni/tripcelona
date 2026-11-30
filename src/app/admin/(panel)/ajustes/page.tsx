@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Flash } from "@/components/admin/flash";
 import { SettingsRow, SettingsTabs } from "@/components/admin/settings";
 import { PageTitle, SectionHeader } from "@/components/admin/ui";
@@ -100,6 +101,27 @@ export default async function SettingsAdmin({ searchParams }: PageProps<"/admin/
             defaultValue={s.verification.bing ?? ""}
             hint="Opcional. Mismo método: etiqueta HTML (msvalidate.01)."
           />
+        </SettingsRow>
+        <SettingsRow
+          label="Reseñas de Google"
+          description="El día después de cada excursión mandamos un email a los viajeros pidiendo una reseña con este enlace. El QR del autocar también lleva aquí."
+        >
+          <Input
+            label="Enlace para pedir reseñas"
+            name="review_url"
+            type="url"
+            placeholder="https://g.page/r/…/review"
+            defaultValue={s.reviewUrl ?? ""}
+            hint="Perfil de empresa de Google → Pedir reseñas → Copiar enlace. Sin enlace no se envía el email."
+          />
+          <p className="text-sm">
+            <Link
+              className="font-semibold text-primary hover:underline"
+              href="/admin/ajustes/qr-resenas"
+            >
+              Imprimir el cartel con el QR para el autocar
+            </Link>
+          </p>
         </SettingsRow>
         <SettingsRow label="Aviso en la web" description="Una franja encima de la cabecera.">
           <Switch
