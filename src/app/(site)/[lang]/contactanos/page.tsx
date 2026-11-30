@@ -6,7 +6,7 @@ import { WhatsAppCta } from "@/components/tours/empty-state";
 import { getSiteSettings } from "@/lib/settings";
 import { site } from "@/lib/site";
 import { createT } from "@/lib/i18n/translate";
-import { alternatesFor } from "@/lib/i18n/seo";
+import { pageMeta } from "@/lib/i18n/seo";
 import { isLocale } from "@/lib/i18n/config";
 import { notFound } from "next/navigation";
 import { Illustration } from "@/components/illustrations/illustration";
@@ -17,13 +17,12 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const t = createT(lang);
-  return {
+  return pageMeta(lang, "/contactanos", {
     title: t("Contacto"),
     description: t(
       "Escríbenos, llámanos o envíanos un WhatsApp para reservas y excursiones para grupos.",
     ),
-    alternates: alternatesFor("/contactanos", lang),
-  };
+  });
 }
 
 // Copy from the live page (WordPress export, 2026-11-10).

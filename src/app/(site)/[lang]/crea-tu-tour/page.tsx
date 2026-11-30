@@ -8,7 +8,7 @@ import { getSiteSettings } from "@/lib/settings";
 import { formatPrice } from "@/lib/tours/format";
 import { getPublishedTours } from "@/lib/tours/queries";
 import { createT } from "@/lib/i18n/translate";
-import { alternatesFor } from "@/lib/i18n/seo";
+import { pageMeta } from "@/lib/i18n/seo";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 import { notFound } from "next/navigation";
 import { Illustration } from "@/components/illustrations/illustration";
@@ -19,13 +19,12 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const t = createT(lang);
-  return {
+  return pageMeta(lang, "/crea-tu-tour", {
     title: t("Crea tu tour a medida para grupos"),
     description: t(
       "Empresas, asociaciones y grupos de amigos: elige un plan, la fecha y los extras y te enviamos una propuesta personalizada.",
     ),
-    alternates: alternatesFor("/crea-tu-tour", lang),
-  };
+  });
 }
 
 // Heading and intro from the live page (WordPress export, 2026-11-10).

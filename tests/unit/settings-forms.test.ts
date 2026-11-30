@@ -130,3 +130,15 @@ describe("form schemas", () => {
     });
   });
 });
+
+describe("search verification codes", () => {
+  it("takes the bare code or the whole meta tag, and rejects junk", async () => {
+    const { verificationCode } = await import("@/lib/settings");
+    expect(
+      verificationCode('<meta name="google-site-verification" content="abc123XYZ_-def" />'),
+    ).toBe("abc123XYZ_-def");
+    expect(verificationCode(" 0123456789ABCDEF ")).toBe("0123456789ABCDEF");
+    expect(verificationCode('"><script>')).toBeNull();
+    expect(settingsFromRows([]).verification).toEqual({ google: null, bing: null });
+  });
+});

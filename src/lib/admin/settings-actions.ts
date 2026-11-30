@@ -5,7 +5,7 @@ import { z } from "zod";
 import { audit } from "@/lib/auth/audit";
 import { assertStaff } from "@/lib/auth/staff";
 import { safeHref } from "@/lib/content/rich-text";
-import { SETTINGS_TAG, SOCIAL_NETWORKS } from "@/lib/settings";
+import { SETTINGS_TAG, SOCIAL_NETWORKS, verificationCode } from "@/lib/settings";
 import { createClient } from "@/lib/supabase/server";
 import { backWith } from "./redirect";
 
@@ -55,6 +55,12 @@ const schema = z.object({
   legal_titular: text(200),
   legal_nif: text(20),
   legal_domicilio: text(300),
+  verify_google: text(300),
+  verify_bing: text(300),
+  allow_indexing: z
+    .string()
+    .optional()
+    .transform((v) => v === "on"),
 });
 
 /** FR-86: owner edits contact data, socials, banner and legal identity. No deploy needed. */
@@ -85,6 +91,11 @@ export async function saveSettings(form: FormData) {
     {
       key: "legal_identity",
       value: { titular: d.legal_titular, nif: d.legal_nif, domicilio: d.legal_domicilio },
+    },
+    { key: "allow_indexing", value: d.allow_indexing },
+    {
+      key: "search_verification",
+      value: { google: verificationCode(d.verify_google), bing: verificationCode(d.verify_bing) },
     },
   ];
   const db = await createClient();

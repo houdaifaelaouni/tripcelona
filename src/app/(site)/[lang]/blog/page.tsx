@@ -5,7 +5,7 @@ import Link from "@/components/i18n/link";
 import { PageHero } from "@/components/layout/page-hero";
 import { getPublishedPosts } from "@/lib/content/queries";
 import { createT } from "@/lib/i18n/translate";
-import { alternatesFor } from "@/lib/i18n/seo";
+import { pageMeta } from "@/lib/i18n/seo";
 import { isLocale, localizePath } from "@/lib/i18n/config";
 import { notFound } from "next/navigation";
 import { INTL } from "@/lib/tours/format";
@@ -14,13 +14,12 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/blog">): P
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const t = createT(lang);
-  return {
+  return pageMeta(lang, "/blog", {
     title: t("Blog: ideas y guías para excursiones desde Barcelona"),
     description: t(
       "Guías de destinos, consejos y qué llevar en tus excursiones de un día desde Barcelona.",
     ),
-    alternates: alternatesFor("/blog", lang),
-  };
+  });
 }
 
 export default async function BlogIndex({ params }: PageProps<"/[lang]/blog">) {

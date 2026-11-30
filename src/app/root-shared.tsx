@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { SkipLink } from "@/components/layout/skip-link";
 import { ogLocales, type Locale } from "@/lib/i18n/config";
 import { createT } from "@/lib/i18n/translate";
-import { indexingAllowed } from "@/lib/seo/site-url";
+import { siteUrl } from "@/lib/seo/site-url";
 import "./globals.css";
 
 const inter = Inter({
@@ -24,7 +24,7 @@ const mono = JetBrains_Mono({
 export function baseMetadata(locale: Locale): Metadata {
   const t = createT(locale);
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+    metadataBase: new URL(siteUrl()),
     title: {
       default: t("Tripcelona - Excursiones en grupo por Cataluña"),
       template: "%s | Tripcelona",
@@ -32,8 +32,8 @@ export function baseMetadata(locale: Locale): Metadata {
     description: t(
       "Excursiones de un día cada domingo desde Estació del Nord, Barcelona: Pirineo, Garrotxa y pueblos medievales de Cataluña.",
     ),
-    // Pre-launch and previews: noindex until NEXT_PUBLIC_ALLOW_INDEXING=true.
-    robots: indexingAllowed() ? undefined : { index: false, follow: false },
+    // Admin and driver app are never indexed; the public layout overrides this.
+    robots: { index: false, follow: false },
     openGraph: { siteName: "Tripcelona", locale: ogLocales[locale], type: "website" },
   };
 }

@@ -34,7 +34,7 @@ import { Accordion } from "@/components/ui/accordion";
 import { ButtonLink } from "@/components/ui/button";
 import { site } from "@/lib/site";
 import { createT } from "@/lib/i18n/translate";
-import { alternatesFor } from "@/lib/i18n/seo";
+import { pageMeta } from "@/lib/i18n/seo";
 import { isLocale, localizePath, type Locale } from "@/lib/i18n/config";
 import {
   departureMinutes,
@@ -64,7 +64,7 @@ export async function generateMetadata({
   const t = createT(lang);
   const tour = await getTourBySlug(slug, lang);
   if (!tour) notFound(); // before streaming starts, so unknown slugs get a real 404 status
-  return {
+  return pageMeta(lang, `/excursiones/${tour.slug}`, {
     title: tour.seoTitle ?? tour.title,
     description:
       tour.seoDescription ??
@@ -74,13 +74,8 @@ export async function generateMetadata({
             area: tour.area,
           })
         : t("{title}. Excursión de un día en grupo desde Barcelona.", { title: tour.title })),
-    alternates: alternatesFor(`/excursiones/${tour.slug}`, lang),
-    openGraph: {
-      title: tour.seoTitle ?? tour.title,
-      url: localizePath(`/excursiones/${tour.slug}`, lang),
-      images: tour.image ? [{ url: tour.image.url, alt: tour.image.alt }] : undefined,
-    },
-  };
+    image: tour.image,
+  });
 }
 
 /**
@@ -128,7 +123,7 @@ async function TourPageBody({
       />
       <JsonLd
         data={[
-          tourJsonLd(tour),
+          tourJsonLd(tour, locale),
           breadcrumbJsonLd([
             { name: t("Inicio"), path: localizePath("/", locale) },
             { name: t("Ofertas de viajes"), path: localizePath("/ofertas-de-viajes", locale) },

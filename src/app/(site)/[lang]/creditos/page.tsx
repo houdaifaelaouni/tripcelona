@@ -3,7 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/layout/page-hero";
 import { createT } from "@/lib/i18n/translate";
-import { alternatesFor } from "@/lib/i18n/seo";
+import { pageMeta } from "@/lib/i18n/seo";
 import { isLocale } from "@/lib/i18n/config";
 import { library, type LibraryPhoto } from "@/lib/photos/library";
 import { destinations } from "@/lib/site";
@@ -14,11 +14,10 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const t = createT(lang);
-  return {
+  return pageMeta(lang, "/creditos", {
     title: t("Créditos de fotos y vídeo"),
     description: t("Autores y licencias de las fotos y el vídeo que usamos en la web."),
-    alternates: alternatesFor("/creditos", lang),
-  };
+  });
 }
 
 /** Every photo and the hero video, with author, licence and a link to the original. */

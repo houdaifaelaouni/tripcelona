@@ -7,7 +7,7 @@ import { WhatsAppCta } from "@/components/tours/empty-state";
 import { getPublishedFaqs } from "@/lib/content/queries";
 import { faqJsonLd } from "@/lib/seo/json-ld";
 import { createT } from "@/lib/i18n/translate";
-import { alternatesFor } from "@/lib/i18n/seo";
+import { pageMeta } from "@/lib/i18n/seo";
 import { isLocale } from "@/lib/i18n/config";
 import { notFound } from "next/navigation";
 
@@ -17,13 +17,12 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const t = createT(lang);
-  return {
+  return pageMeta(lang, "/preguntas-frecuentes", {
     title: t("Preguntas frecuentes"),
     description: t(
       "Reservas, pagos, punto de encuentro, cancelaciones y qué pasa si llueve: respuestas sobre nuestras excursiones en grupo.",
     ),
-    alternates: alternatesFor("/preguntas-frecuentes", lang),
-  };
+  });
 }
 
 export default async function FaqPage({ params }: PageProps<"/[lang]/preguntas-frecuentes">) {

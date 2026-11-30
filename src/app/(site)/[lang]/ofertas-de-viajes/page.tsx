@@ -8,7 +8,7 @@ import { TourCard } from "@/components/tours/tour-card";
 import { CardGridSkeleton } from "@/components/ui/page-skeleton";
 import { cn } from "@/lib/cn";
 import { createT } from "@/lib/i18n/translate";
-import { alternatesFor } from "@/lib/i18n/seo";
+import { pageMeta } from "@/lib/i18n/seo";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 import { notFound } from "next/navigation";
 import { destinations } from "@/lib/site";
@@ -26,13 +26,12 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const t = createT(lang);
-  return {
+  return pageMeta(lang, "/ofertas-de-viajes", {
     title: t("Ofertas de viajes: excursiones de un día desde Barcelona"),
     description: t(
       "Excursiones en grupo cada domingo desde Estació del Nord: Pirineo, Garrotxa, Osona y Alquézar. Filtra por destino, mes, duración y precio.",
     ),
-    alternates: alternatesFor("/ofertas-de-viajes", lang),
-  };
+  });
 }
 
 export default async function CatalogPage({
