@@ -186,7 +186,6 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
       ? `/excursiones/${tour.slug}`
       : "/ofertas-de-viajes";
   const meetingShort = meetingPoint.split(",")[0]?.trim() || meetingPoint;
-  const photos = (tour?.gallery ?? []).slice(1, 4);
   const banner = tour?.gallery?.[0] ?? tour?.image ?? null;
   const maxTravellers = Math.min(departure?.seatsLeft ?? 1, MAX_TRAVELLERS);
   const dayLabel = departure
@@ -330,36 +329,18 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
           </div>
           {/* Photo cards: swipeable on a phone (as in the mock), a grid from md up. */}
           <ul className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pt-1 pb-5 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
-            {highlights.map((h, i) => {
-              const photo = photos[i] ?? null;
+            {highlights.map((h) => {
               const Icon = h.icon;
               return (
                 <li
                   key={h.title}
-                  className="flex flex-[0_0_78%] snap-start flex-col overflow-hidden rounded-[18px] border border-[#E5EAEE] bg-white shadow-[0_10px_30px_rgba(4,34,75,0.10)] md:flex-auto"
+                  className="flex flex-[0_0_78%] snap-start flex-col rounded-[18px] border border-[#E5EAEE] bg-white p-6 shadow-[0_10px_30px_rgba(4,34,75,0.10)] md:flex-auto"
                 >
-                  {photo && (
-                    <span className="relative block aspect-[4/5] w-full overflow-hidden bg-[#E3EDF8] md:aspect-[16/10]">
-                      <Image
-                        src={photo.url}
-                        alt={photo.alt || ""}
-                        fill
-                        sizes="(min-width: 744px) 45vw, 78vw"
-                        className="object-cover object-[center_62%]"
-                      />
-                      <PhotoCredit credit={photo.credit} link={false} />
-                    </span>
-                  )}
-                  <div className="p-6">
-                    <span className="mb-3 inline-flex size-[52px] items-center justify-center rounded-[14px] bg-[#EBF6FE] text-cyan">
-                      <Icon aria-hidden className="size-[26px]" />
-                    </span>
-                    <span className="inline-block rounded-full bg-yellow px-2.5 py-1 text-[12px] font-bold text-[#04224B] md:hidden">
-                      Le Barcarès
-                    </span>
-                    <h3 className={`${serif} mt-2 text-[21px] font-bold text-blue`}>{h.title}</h3>
-                    <p className="mt-2 text-[15px] text-[#545E67]">{h.body}</p>
-                  </div>
+                  <span className="mb-3 inline-flex size-[52px] items-center justify-center rounded-[14px] bg-[#EBF6FE] text-cyan">
+                    <Icon aria-hidden className="size-[26px]" />
+                  </span>
+                  <h3 className={`${serif} text-[21px] font-bold text-blue`}>{h.title}</h3>
+                  <p className="mt-2 text-[15px] text-[#545E67]">{h.body}</p>
                 </li>
               );
             })}
@@ -382,7 +363,7 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
           />
           <div
             aria-hidden
-            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,34,75,0)_25%,rgba(4,34,75,0.75)_60%,rgba(4,34,75,0.95)_100%)] md:bg-[linear-gradient(90deg,rgba(4,34,75,0.92)_0%,rgba(4,34,75,0.6)_42%,rgba(4,34,75,0)_75%)]"
+            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,34,75,0.35)_0%,rgba(4,34,75,0.6)_35%,rgba(4,34,75,0.9)_68%,#04224B_100%)] md:bg-[linear-gradient(90deg,rgba(4,34,75,0.92)_0%,rgba(4,34,75,0.6)_42%,rgba(4,34,75,0)_75%)]"
           />
           <PhotoCredit credit={banner.credit} />
           <div className="relative z-[1] mx-auto w-full max-w-[1120px] px-5 pt-20 pb-14 md:px-6 md:py-20">
