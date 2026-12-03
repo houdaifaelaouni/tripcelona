@@ -708,11 +708,16 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
             ) : (
               <div className="mt-5">
                 <p className="text-[14px] text-[#545E67]">
-                  Esta salida no tiene plazas abiertas ahora mismo. Escríbenos y te avisamos en
-                  cuanto se abra otra fecha.
+                  Esta salida todavía no tiene plazas abiertas. Mira las fechas disponibles y elige
+                  la que te venga mejor.
                 </p>
-                <ButtonLink href="/contactanos" size="lg" shape="pill" className="mt-4 w-full">
-                  Avisadme
+                <ButtonLink
+                  href={tour ? `/excursiones/${tour.slug}` : "/ofertas-de-viajes"}
+                  size="lg"
+                  shape="pill"
+                  className="mt-4 w-full"
+                >
+                  Ver fechas disponibles
                 </ButtonLink>
               </div>
             )}
