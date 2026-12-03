@@ -93,13 +93,12 @@ const trust = [
 ] as const;
 
 /**
- * Full-bleed hero: a background video (when the owner sets one in the admin,
- * and the visitor has not asked for reduced motion) over the tour photo, which
- * is always the first paint so the video never blocks the page. The text sits
- * on a dark gradient for AA contrast; the next-departure card floats right.
+ * Full-bleed hero: a background video (when the owner has set one, and the
+ * visitor has not asked for reduced motion) over the navy section background.
+ * The text sits over it with a text shadow for AA contrast; the
+ * next-departure card floats right.
  */
 export function LandingHero({
-  photo,
   videoEmbed,
   next,
   fromCents,
@@ -108,7 +107,6 @@ export function LandingHero({
   locale,
 }: {
   locale: Locale;
-  photo: TourImage | null;
   /** Third-party player URL (e.g. Vimeo) used as the hero background. */
   videoEmbed?: string;
   next: NextTrip;
@@ -122,9 +120,6 @@ export function LandingHero({
       aria-labelledby="home-heading"
       className="relative isolate overflow-hidden bg-ink text-white"
     >
-      {photo ? (
-        <Image src={photo.url} alt="" fill priority sizes="100vw" className="-z-20 object-cover" />
-      ) : null}
       {videoEmbed ? (
         <div
           aria-hidden
@@ -144,8 +139,6 @@ export function LandingHero({
           />
         </div>
       ) : null}
-      {/* The still underneath stays uncredited while the owner's own clip plays. */}
-      <PhotoCredit credit={videoEmbed ? undefined : photo?.credit} />
       <div className="container-site grid min-h-[600px] items-end gap-10 pt-24 pb-14 md:min-h-[680px] md:pb-20 lg:grid-cols-[1.4fr_1fr]">
         {/* No dark overlay on the photo: a text shadow keeps the white copy readable. */}
         <div className="[text-shadow:0_1px_3px_rgb(0_0_0/0.6),0_2px_20px_rgb(0_0_0/0.45)]">

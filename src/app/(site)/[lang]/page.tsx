@@ -22,7 +22,7 @@ import { notFound } from "next/navigation";
 import { destinations } from "@/lib/site";
 import { getSiteSettings } from "@/lib/settings";
 import { getSiteContent } from "@/lib/site-content";
-import { library, slotPhoto } from "@/lib/photos/library";
+import { slotPhoto } from "@/lib/photos/library";
 import { TourCard } from "@/components/tours/tour-card";
 import { ButtonLink } from "@/components/ui/button";
 import { getPublishedTours } from "@/lib/tours/queries";
@@ -62,8 +62,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const areaPhotos = Object.fromEntries(
     destinations.map((d) => [d.area, slotPhoto(`strip-${d.area}`)]),
   );
-  // Only the clip's still is used now: the Vimeo player is the hero background.
-  const heroStill = library.heroVideo.poster;
   const next = findNextTrip(tours);
   const bySoonest = [...tours].sort(
     (a, b) =>
@@ -77,7 +75,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <AnnouncementBar next={next} locale={locale} />
       <LandingHero
         locale={locale}
-        photo={{ url: heroStill, alt: "", credit: library.heroVideo.credit }}
         next={next}
         fromCents={minPriceCents(tours)}
         title={home.heroTitle}
