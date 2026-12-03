@@ -102,6 +102,7 @@ const trust = [
 export function LandingHero({
   photo,
   videoSrc,
+  videoEmbed,
   mobileVideo,
   videoCredit,
   next,
@@ -113,6 +114,8 @@ export function LandingHero({
   locale: Locale;
   photo: TourImage | null;
   videoSrc?: string;
+  /** Third-party player URL (e.g. Vimeo) used as the hero background; wins over `videoSrc`. */
+  videoEmbed?: string;
   /** Vertical clip + poster for phones only (< 768px); desktop never loads it. */
   mobileVideo?: { webm: string; mp4: string; poster: string };
   /** Credit shown for the background video. */
@@ -142,37 +145,57 @@ export function LandingHero({
           />
         )
       ) : null}
-      {(videoSrc || mobileVideo) && (
-        <video
-          className="absolute inset-0 -z-20 size-full object-cover motion-reduce:hidden"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
+      {videoEmbed ? (
+        <div
           aria-hidden
-          data-no-motion
+          className="pointer-events-none absolute inset-0 -z-20 overflow-hidden motion-reduce:hidden"
         >
-          {/* The browser picks the first matching source once, so phones get
+          {/* Vimeo's background=1 mode needs a paid plan and errors on free
+              accounts, so this is the standard player muted and looping. The
+              frame keeps the clip's 9:16 shape at full width, so it covers the
+              hero and the player chrome falls outside the cropped area. */}
+          <iframe
+            src={videoEmbed}
+            title={t("Vídeo de fondo de Tripcelona")}
+            tabIndex={-1}
+            allow="autoplay; fullscreen; picture-in-picture"
+            referrerPolicy="strict-origin-when-cross-origin"
+            className="absolute top-1/2 left-1/2 aspect-[9/16] w-full min-h-full -translate-x-1/2 -translate-y-1/2 border-0"
+          />
+        </div>
+      ) : (
+        (videoSrc || mobileVideo) && (
+          <video
+            className="absolute inset-0 -z-20 size-full object-cover motion-reduce:hidden"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden
+            data-no-motion
+          >
+            {/* The browser picks the first matching source once, so phones get
               the vertical clip and desktop skips it without downloading it. */}
-          {mobileVideo && (
-            <>
-              <source src={mobileVideo.webm} type="video/webm" media={MOBILE_MEDIA} />
-              <source src={mobileVideo.mp4} type="video/mp4" media={MOBILE_MEDIA} />
-            </>
-          )}
-          {videoSrc && (
-            <source
-              src={videoSrc}
-              type={videoSrc.toLowerCase().includes(".webm") ? "video/webm" : "video/mp4"}
-              media={mobileVideo ? "(min-width: 768px)" : undefined}
-            />
-          )}
-        </video>
+            {mobileVideo && (
+              <>
+                <source src={mobileVideo.webm} type="video/webm" media={MOBILE_MEDIA} />
+                <source src={mobileVideo.mp4} type="video/mp4" media={MOBILE_MEDIA} />
+              </>
+            )}
+            {videoSrc && (
+              <source
+                src={videoSrc}
+                type={videoSrc.toLowerCase().includes(".webm") ? "video/webm" : "video/mp4"}
+                media={mobileVideo ? "(min-width: 768px)" : undefined}
+              />
+            )}
+          </video>
+        )
       )}
       {/* The phone clip is Tripcelona's own footage, so the credit is desktop-only. */}
       <PhotoCredit
-        credit={videoSrc ? (videoCredit ?? photo?.credit) : photo?.credit}
+        credit={videoEmbed ? undefined : videoSrc ? (videoCredit ?? photo?.credit) : photo?.credit}
         className={mobileVideo ? "hidden md:block" : undefined}
       />
       <div className="container-site grid min-h-[600px] items-end gap-10 pt-24 pb-14 md:min-h-[680px] md:pb-20 lg:grid-cols-[1.4fr_1fr]">

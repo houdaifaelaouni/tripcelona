@@ -28,6 +28,14 @@ import { TourCard } from "@/components/tours/tour-card";
 import { ButtonLink } from "@/components/ui/button";
 import { getPublishedTours } from "@/lib/tours/queries";
 
+/**
+ * Home hero background: Tripcelona's own clip on Vimeo, muted and looping with
+ * the player chrome hidden. (Vimeo's `background=1` mode is a paid-plan
+ * feature and errors on free accounts.)
+ */
+const HERO_VIDEO_EMBED =
+  "https://player.vimeo.com/video/1252394592?autoplay=1&muted=1&loop=1&controls=0&title=0&byline=0&portrait=0&playsinline=1&dnt=1";
+
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
@@ -78,7 +86,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         fromCents={minPriceCents(tours)}
         title={home.heroTitle}
         lead={home.heroLead}
-        streamableUrl="https://streamable.com/e/2qkppe?"
+        videoEmbed={HERO_VIDEO_EMBED}
       />
 
       <section aria-labelledby="tours-heading" className="container-site py-16 md:py-24">
