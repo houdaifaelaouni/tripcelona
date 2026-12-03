@@ -139,6 +139,9 @@ export function LandingHero({
             referrerPolicy="strict-origin-when-cross-origin"
             className="absolute top-1/2 left-1/2 aspect-[9/16] h-full w-auto -translate-x-1/2 -translate-y-1/2 border-0 md:h-auto md:w-full"
           />
+          {/* A breath of the Tripcelona blue over the footage, between the clip
+              and the copy, so the white text sits on the brand tone. */}
+          <span className="absolute inset-0 bg-blue/3" />
         </div>
       ) : null}
       <div className="container-site grid min-h-[600px] items-end gap-10 pt-24 pb-14 md:min-h-[680px] md:pb-20 lg:grid-cols-[1.4fr_1fr]">
