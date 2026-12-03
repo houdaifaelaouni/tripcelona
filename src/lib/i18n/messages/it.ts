@@ -1,6 +1,8 @@
 import type { Dictionary } from "../translate";
 
 export const it: Dictionary = {
+  "Village de Noël": "Village de Noël",
+  "Vídeo de fondo de Tripcelona": "Video di sfondo di Tripcelona",
   "1 salida abierta para reservar": "1 partenza aperta da prenotare",
   "{n} salidas abiertas para reservar": "{n} partenze aperte da prenotare",
   "Abrir menú": "Apri il menu",
