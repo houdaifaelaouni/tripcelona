@@ -263,7 +263,7 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
             <Countdown target={departure?.startsAt ?? "2026-12-12T10:00:00+01:00"} />
           </div>
 
-          <figure className="relative -mx-5 mb-0 h-[78vh] min-h-[520px] lg:mx-0 lg:h-auto lg:max-h-[660px] lg:min-h-0">
+          <figure className="relative -mx-5 mb-0 h-[78vh] min-h-[520px] lg:mx-0 lg:h-auto lg:min-h-0 lg:aspect-[4/5] lg:max-h-[660px]">
             <span
               aria-hidden
               className="pointer-events-none absolute -inset-x-10 -inset-y-10 hidden bg-[radial-gradient(closest-side,rgba(252,185,44,0.28),transparent)] lg:block"
