@@ -143,23 +143,28 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
       {/* Hero ------------------------------------------------------------------ */}
       <section
         aria-labelledby="village-heading"
-        className="relative isolate overflow-hidden bg-ink text-white"
+        className="relative isolate overflow-hidden bg-brand-primary text-white md:bg-ink"
       >
-        {tour?.image && (
-          <Image
-            src={tour.image.url}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="-z-20 object-cover"
+        {/* On a phone the photo is a full-bleed band at the top of the page and
+            the copy is pulled up over its lower edge, the way the v2 mock does
+            it. From md up the same photo is the section background. */}
+        <div className="relative h-[78vh] min-h-[520px] md:absolute md:inset-0 md:-z-20 md:h-auto md:min-h-0">
+          {tour?.image && (
+            <Image
+              src={tour.image.url}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-[center_45%] md:object-center"
+            />
+          )}
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-gradient-to-b from-brand-primary/55 via-transparent via-20% to-brand-primary md:from-ink/95 md:via-brand-primary/85 md:to-ink/95"
           />
-        )}
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/95 via-brand-primary/85 to-ink/95"
-        />
-        <div className="container-site grid gap-12 pt-16 pb-20 md:pt-24 md:pb-28 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+        </div>
+        <div className="container-site relative z-10 -mt-[190px] grid gap-12 pb-14 md:mt-0 md:pt-24 md:pb-28 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-semibold ring-1 ring-white/25 ring-inset">
               <CalendarDays aria-hidden className="size-4 text-yellow" />
@@ -222,7 +227,7 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
             )}
           </div>
           {tour?.image && (
-            <figure className="relative overflow-hidden rounded-3xl bg-brand-primary shadow-2xl ring-1 ring-white/15 ring-inset">
+            <figure className="relative hidden overflow-hidden rounded-3xl bg-brand-primary shadow-2xl ring-1 ring-white/15 ring-inset md:block">
               <Image
                 src={tour.image.url}
                 alt={tour.image.alt || "Village de Noël de Le Barcarès"}
@@ -272,11 +277,12 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
             hechos.
           </p>
         </div>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+        {/* Swipeable strip on a phone, as in the v2 mock; a grid from sm up. */}
+        <ul className="mt-10 -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0">
           {highlights.map((h) => (
             <li
               key={h.title}
-              className="rounded-2xl bg-primary p-6 ring-1 ring-secondary ring-inset"
+              className="flex-[0_0_78%] snap-start rounded-2xl bg-primary p-6 ring-1 ring-secondary ring-inset sm:flex-auto"
             >
               <h3 className="text-lg font-semibold text-primary">{h.title}</h3>
               <p className="mt-1.5 text-sm text-tertiary">{h.body}</p>
