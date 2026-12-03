@@ -33,7 +33,7 @@ import { getPublishedTours } from "@/lib/tours/queries";
  * feature and errors on free accounts.)
  */
 const HERO_VIDEO_EMBED =
-  "https://player.vimeo.com/video/1252394592?autoplay=1&muted=1&loop=1&controls=0&title=0&byline=0&portrait=0&playsinline=1&dnt=1";
+  "https://player.vimeo.com/video/1252437726?autoplay=1&muted=1&loop=1&controls=0&title=0&byline=0&portrait=0&playsinline=1&dnt=1";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
