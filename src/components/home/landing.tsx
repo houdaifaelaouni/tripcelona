@@ -149,7 +149,7 @@ export function LandingHero({
         <div className="[text-shadow:0_1px_3px_rgb(0_0_0/0.6),0_2px_20px_rgb(0_0_0/0.45)]">
           <p className="inline-flex items-center gap-2 rounded-full bg-white/10 py-1 pr-3 pl-1 text-xs font-medium ring-1 ring-white/25 backdrop-blur ring-inset">
             <span className="rounded-full bg-white px-2 py-0.5 text-ink [text-shadow:none]">
-              {t("Cada domingo")}
+              {t("Cada fin de semana")}
             </span>
             {fromCents !== null
               ? t("Excursiones desde {price} por persona", {

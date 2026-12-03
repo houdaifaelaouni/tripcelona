@@ -95,7 +95,7 @@ export const en: Dictionary = {
   "Guía local todo el día": "Local guide all day",
   "Pago seguro con tarjeta": "Secure card payment",
   "Confirmación inmediata": "Instant confirmation",
-  "Cada domingo": "Every Sunday",
+  "Cada fin de semana": "Every weekend",
   "Excursiones desde {price} por persona": "Trips from {price} per person",
   "Salidas desde Estació del Nord": "Departures from Estació del Nord",
   "Ver próximas salidas": "See upcoming departures",
