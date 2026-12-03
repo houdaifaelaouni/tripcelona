@@ -80,6 +80,25 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         lead={home.heroLead}
       />
 
+      <section aria-labelledby="tripcelona-video-heading" className="container-site py-12 md:py-16">
+        <h2
+          id="tripcelona-video-heading"
+          className="mb-6 text-center text-2xl font-semibold tracking-tight text-primary md:text-3xl"
+        >
+          {t("Descubre Tripcelona en vídeo")}
+        </h2>
+        <div className="mx-auto aspect-[9/16] w-full max-w-sm overflow-hidden rounded-2xl bg-secondary">
+          <iframe
+            src="https://streamable.com/e/2qkppe?"
+            title={t("Vídeo de Tripcelona")}
+            allow="fullscreen"
+            allowFullScreen
+            loading="lazy"
+            className="size-full border-0"
+          />
+        </div>
+      </section>
+
       <section aria-labelledby="tours-heading" className="container-site py-16 md:py-24">
         <div className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
