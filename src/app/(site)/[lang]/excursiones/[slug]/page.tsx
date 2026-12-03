@@ -13,7 +13,6 @@ import {
   X,
 } from "lucide-react";
 import Image from "next/image";
-import { FeaturedIcon } from "@/components/uui/foundations/featured-icon/featured-icon";
 import Link from "@/components/i18n/link";
 import { notFound } from "next/navigation";
 import { PageSkeleton } from "@/components/ui/page-skeleton";
@@ -25,6 +24,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbJsonLd, faqJsonLd, tourJsonLd } from "@/lib/seo/json-ld";
 import { WhatsAppCta } from "@/components/tours/empty-state";
 import { Gallery } from "@/components/tours/gallery";
+import { TourHero } from "@/components/tours/tour-hero";
 import { TripRoute } from "@/components/tours/trip-route";
 import { Testimonials } from "@/components/home/testimonials";
 import { BADGES, PAYMENT_METHODS } from "@/lib/brand-assets";
@@ -156,17 +156,7 @@ async function TourPageBody({
 
         <div className="mt-4 grid gap-x-12 gap-y-2 lg:grid-cols-[minmax(0,1fr)_380px]">
           <div className="min-w-0">
-            <header>
-              <h1 className="text-3xl leading-[1.15] font-semibold tracking-[-0.03em] text-primary md:text-[2.5rem]">
-                {tour.title}
-              </h1>
-              {tour.area && (
-                <p className="mt-1 flex items-center gap-1 text-sm text-tertiary">
-                  <MapPin aria-hidden size={16} />
-                  {tour.area} · {t("salida desde Barcelona")}
-                </p>
-              )}
-            </header>
+            <TourHero tour={tour} locale={locale} />
             <Gallery images={tour.images} title={tour.title} />
           </div>
 
@@ -438,23 +428,21 @@ function KeyFacts({ tour, locale }: { tour: TourDetail; locale: Locale }) {
   ].filter((f): f is typeof f & { value: string } => Boolean(f.value));
 
   return (
-    <dl className="grid gap-4 sm:grid-cols-2">
+    <dl className="grid gap-3 sm:grid-cols-2">
       {facts.map(({ icon: Icon, label, value }) => (
         <div
           key={label}
-          className="relative min-h-16 rounded-xl bg-primary py-3 pr-3 pl-16 shadow-xs ring-1 ring-secondary ring-inset"
+          className="flex items-center gap-3 rounded-[18px] border border-[#E5EAEE] bg-primary p-4 shadow-[0_8px_24px_rgba(4,34,75,0.06)]"
         >
-          <dt className="text-sm text-tertiary">
-            <FeaturedIcon
-              icon={Icon}
-              color="brand"
-              theme="light"
-              size="md"
-              className="absolute top-1/2 left-3 -translate-y-1/2"
-            />
-            {label}
-          </dt>
-          <dd className="font-semibold text-primary">{value}</dd>
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-[#EBF6FE] text-cyan">
+            <Icon aria-hidden className="size-5" />
+          </span>
+          <div className="min-w-0">
+            <dt className="text-xs font-semibold tracking-[0.08em] text-[#8A96A3] uppercase">
+              {label}
+            </dt>
+            <dd className="mt-0.5 text-[15px] font-semibold text-[#04224B]">{value}</dd>
+          </div>
         </div>
       ))}
     </dl>
