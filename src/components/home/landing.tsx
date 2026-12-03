@@ -127,15 +127,17 @@ export function LandingHero({
         >
           {/* Vimeo's background=1 mode needs a paid plan and errors on free
               accounts, so this is the standard player muted and looping. The
-              frame keeps the clip's 9:16 shape at full width, so it covers the
-              hero and the player chrome falls outside the cropped area. */}
+              frame keeps the clip's 9:16 shape and is sized from whichever
+              side needs to grow to cover the hero: by height on a phone
+              (portrait hero), by width from md up. Never both, or the player
+              letterboxes the clip and leaves bare bands above and below it. */}
           <iframe
             src={videoEmbed}
             title={t("Vídeo de fondo de Tripcelona")}
             tabIndex={-1}
             allow="autoplay; fullscreen; picture-in-picture"
             referrerPolicy="strict-origin-when-cross-origin"
-            className="absolute top-1/2 left-1/2 aspect-[9/16] w-full min-h-full -translate-x-1/2 -translate-y-1/2 border-0"
+            className="absolute top-1/2 left-1/2 aspect-[9/16] h-full w-auto -translate-x-1/2 -translate-y-1/2 border-0 md:h-auto md:w-full"
           />
         </div>
       ) : null}
