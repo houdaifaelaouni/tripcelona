@@ -711,4 +711,8 @@ export const fr: Dictionary = {
   horas: "heures",
   min: "min",
   seg: "s",
+  "El vídeo de portada es nuestro: lo grabamos en la Costa Brava.":
+    "La vidéo d'accueil est la nôtre : nous l'avons tournée sur la Costa Brava.",
+  "Las fotos de la web vienen de Wikimedia Commons, con licencia libre. Gracias a sus autores.":
+    "Les photos du site viennent de Wikimedia Commons, sous licence libre. Merci à leurs auteurs.",
 };

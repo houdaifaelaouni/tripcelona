@@ -22,18 +22,21 @@ import { notFound } from "next/navigation";
 import { destinations } from "@/lib/site";
 import { getSiteSettings } from "@/lib/settings";
 import { getSiteContent } from "@/lib/site-content";
-import { slotPhoto } from "@/lib/photos/library";
+import { library, slotPhoto } from "@/lib/photos/library";
 import { TourCard } from "@/components/tours/tour-card";
 import { ButtonLink } from "@/components/ui/button";
 import { getPublishedTours } from "@/lib/tours/queries";
 
 /**
- * Home hero background: Tripcelona's own clip on Vimeo, muted and looping with
- * the player chrome hidden. (Vimeo's `background=1` mode is a paid-plan
- * feature and errors on free accounts.)
+ * Home hero background: Tripcelona's own clip (IMG_7408, Costa Brava),
+ * self-hosted in public/video. Phones get the vertical cut; desktop a
+ * landscape crop of the same shot.
  */
-const HERO_VIDEO_EMBED =
-  "https://player.vimeo.com/video/1252437726?autoplay=1&muted=1&loop=1&controls=0&title=0&byline=0&portrait=0&playsinline=1&dnt=1";
+const HERO_VIDEO = {
+  src: library.heroVideo.src,
+  poster: library.heroVideo.poster,
+  mobile: library.heroVideo.mobile,
+};
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
@@ -79,7 +82,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         fromCents={minPriceCents(tours)}
         title={home.heroTitle}
         lead={home.heroLead}
-        videoEmbed={HERO_VIDEO_EMBED}
+        video={HERO_VIDEO}
       />
 
       <section aria-labelledby="tours-heading" className="container-site py-16 md:py-24">

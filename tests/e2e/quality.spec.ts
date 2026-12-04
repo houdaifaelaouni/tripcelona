@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { E2E } from "./constants";
 
 /**
- * Wait for the page to finish loading. The home hero streams a Vimeo clip,
+ * Wait for the page to finish loading. The home hero streams a looping background clip,
  * so the network never goes idle there: give it a few seconds, then move on.
  */
 async function settle(page: Page) {

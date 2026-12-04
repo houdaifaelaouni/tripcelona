@@ -823,13 +823,12 @@
       "poster": "/video/hero-mobile-poster.jpg"
     },
     "poster": "/video/hero-poster.jpg",
-    "title": "Mountainous area in the Alps",
+    "title": "Costa Brava (Tripcelona)",
     "credit": {
-      "author": "dubassy",
-      "sourceUrl": "https://mixkit.co/free-stock-video/mountainous-area-in-the-alps-4132/",
-      "source": "Mixkit",
-      "license": "Mixkit Free Stock Video License",
-      "licenseUrl": "https://mixkit.co/license/#videoFree"
+      "author": "Tripcelona",
+      "sourceUrl": "https://tripcelona.com",
+      "source": "Tripcelona",
+      "license": "© Tripcelona"
     }
   }
 }

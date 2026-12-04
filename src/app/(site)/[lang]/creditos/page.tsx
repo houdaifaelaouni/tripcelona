@@ -46,7 +46,6 @@ export default async function CreditsPage({ params }: PageProps<"/[lang]/credito
       ],
     },
   ];
-  const v = library.heroVideo;
 
   return (
     <>
@@ -54,7 +53,7 @@ export default async function CreditsPage({ params }: PageProps<"/[lang]/credito
         eyebrow={t("Créditos")}
         title={t("Créditos de fotos y vídeo")}
         intro={t(
-          "Las fotos de la web vienen de Wikimedia Commons y el vídeo de portada de Mixkit, todos con licencia libre. Gracias a sus autores.",
+          "Las fotos de la web vienen de Wikimedia Commons, con licencia libre. Gracias a sus autores.",
         )}
       />
       <div className="container-site space-y-14 py-10 md:py-14">
@@ -63,28 +62,7 @@ export default async function CreditsPage({ params }: PageProps<"/[lang]/credito
             {t("Vídeo de portada")}
           </h2>
           <p className="mt-3 text-tertiary">
-            “{v.title}” · {v.credit.author} ·{" "}
-            <a
-              href={v.credit.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline"
-            >
-              {v.credit.source}
-            </a>{" "}
-            ·{" "}
-            {v.credit.licenseUrl ? (
-              <a
-                href={v.credit.licenseUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline"
-              >
-                {v.credit.license}
-              </a>
-            ) : (
-              v.credit.license
-            )}
+            {t("El vídeo de portada es nuestro: lo grabamos en la Costa Brava.")}
           </p>
         </section>
         {groups.map((g) => (
