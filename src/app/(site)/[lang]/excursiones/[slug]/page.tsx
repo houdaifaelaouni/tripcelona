@@ -435,17 +435,15 @@ function KeyFacts({ tour, locale }: { tour: TourDetail; locale: Locale }) {
       {facts.map(({ icon: Icon, label, value }) => (
         <div
           key={label}
-          className="flex items-center gap-3 rounded-[18px] border border-[#E5EAEE] bg-primary p-4 shadow-[0_8px_24px_rgba(4,34,75,0.06)]"
+          className="relative flex min-h-[78px] min-w-0 flex-col justify-center rounded-[18px] border border-[#E5EAEE] bg-primary py-4 pr-4 pl-[72px] shadow-[0_8px_24px_rgba(4,34,75,0.06)]"
         >
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-[#EBF6FE] text-cyan">
-            <Icon aria-hidden className="size-5" />
-          </span>
-          <div className="min-w-0">
-            <dt className="text-xs font-semibold tracking-[0.08em] text-[#8A96A3] uppercase">
-              {label}
-            </dt>
-            <dd className="mt-0.5 text-[15px] font-semibold text-[#04224B]">{value}</dd>
-          </div>
+          <dt className="text-xs font-semibold tracking-[0.08em] text-[#5B6878] uppercase">
+            <span className="absolute top-1/2 left-4 flex size-11 -translate-y-1/2 items-center justify-center rounded-[12px] bg-[#EBF6FE] text-cyan">
+              <Icon aria-hidden className="size-5" />
+            </span>
+            {label}
+          </dt>
+          <dd className="mt-0.5 text-[15px] font-semibold text-[#04224B]">{value}</dd>
         </div>
       ))}
     </dl>

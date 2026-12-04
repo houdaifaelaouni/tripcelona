@@ -154,8 +154,8 @@ export const fr: Dictionary = {
   "Autocar y guía para todo el grupo": "Autocar et guide pour tout le groupe",
   "Presupuesto sin compromiso": "Devis sans engagement",
   "Excursiones desde Barcelona | Tripcelona": "Excursions depuis Barcelone | Tripcelona",
-  "Excursiones en grupo cada domingo desde Estació del Nord: Pirineo, Garrotxa, Osona y Alquézar.":
-    "Excursions en groupe chaque dimanche depuis l'Estació del Nord : Pyrénées, Garrotxa, Osona et Alquézar.",
+  "Excursiones de un día en autocar desde Barcelona: Pirineo, Garrotxa, Osona y Alquézar. Salidas en grupo cada domingo desde Estació del Nord. Reserva online.":
+    "Excursions d'une journée en autocar depuis Barcelone : Pyrénées, Garrotxa, Osona et Alquézar. Départs en groupe chaque dimanche depuis l'Estació del Nord.",
   Completo: "Complet",
   "Quedan {n}": "Plus que {n}",
   "{n} libres": "{n} libres",
