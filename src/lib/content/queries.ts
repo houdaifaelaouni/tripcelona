@@ -210,7 +210,7 @@ export async function getApprovedReviews(): Promise<Review[]> {
     .select("id, author, source, rating, text")
     .eq("status", "approved")
     .order("created_at", { ascending: false })
-    .limit(12);
+    .limit(60);
   if (error) throw new Error(`Failed to load reviews: ${error.message}`);
   return data ?? [];
 }

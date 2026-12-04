@@ -41,9 +41,9 @@ const HERO_VIDEO = {
 
 /**
  * Rating on the Google Business Profile, from Google's review summary email
- * (4 Dec 2026: 46 reviews, 45 five-star and 1 four-star). Update by hand.
+ * (4 Dec 2026: 47 reviews, 46 five-star and 1 four-star). Update by hand.
  */
-const GOOGLE_RATING = { rating: 5.0, count: 46 };
+const GOOGLE_RATING = { rating: 5.0, count: 47 };
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
