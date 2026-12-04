@@ -40,14 +40,14 @@ export function PhotoCards({
     <>
       <ul
         aria-label={t("Fotos: {title}", { title })}
-        className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pt-1 pb-5 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden"
+        className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pt-1 pb-5 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden"
       >
         {images.map((img, i) => {
           const caption = captions[i] ?? null;
           return (
             <li
               key={img.url}
-              className={`flex flex-[0_0_78%] snap-start flex-col overflow-hidden rounded-[18px] border border-[#E5EAEE] bg-white shadow-[0_10px_30px_rgba(4,34,75,0.10)] md:flex-auto ${
+              className={`relative flex flex-[0_0_78%] snap-start flex-col overflow-hidden rounded-[18px] border border-[#E5EAEE] bg-white shadow-[0_10px_30px_rgba(4,34,75,0.10)] md:flex-auto ${
                 i >= DESKTOP_CARDS ? "md:hidden" : ""
               }`}
             >
@@ -65,8 +65,12 @@ export function PhotoCards({
                   sizes="(min-width: 1024px) 340px, (min-width: 768px) 45vw, 78vw"
                   className="object-cover object-[center_62%] transition-transform duration-600 group-hover:scale-[1.03] motion-reduce:transition-none"
                 />
-                <PhotoCredit credit={img.credit} className="top-3 right-3 bottom-auto" />
               </button>
+              <PhotoCredit
+                credit={img.credit}
+                link={false}
+                className="pointer-events-none top-3 right-3 bottom-auto"
+              />
               {caption && (
                 <p className="px-5 pt-4 pb-5 text-[16px] leading-snug font-bold text-[#04224B]">
                   {caption}

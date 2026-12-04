@@ -127,7 +127,7 @@ async function TourPageBody({
               aria-labelledby="vivir-heading"
               className="min-w-0 pt-12 pb-4 md:pt-[72px] lg:col-start-1 lg:row-start-1"
             >
-              <p className="text-[13px] font-bold tracking-[0.14em] text-cyan uppercase">
+              <p className="text-[13px] font-bold tracking-[0.14em] text-[#0072A8] uppercase">
                 {t("Qué vas a vivir")}
               </p>
               <h2
