@@ -77,7 +77,7 @@ export function AnnouncementBar({ next, locale }: { next: NextTrip; locale: Loca
           href={`/excursiones/${tour.slug}`}
           className="inline-flex items-center gap-1 font-semibold underline underline-offset-2 hover:text-brand-secondary_hover"
         >
-          {t("Reservar")}
+          {t("Reservar plaza")}
           <ArrowRight aria-hidden className="size-3.5" />
         </Link>
       </p>
