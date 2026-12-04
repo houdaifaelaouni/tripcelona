@@ -226,9 +226,9 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
               ].map(({ icon: Icon, label }) => (
                 <li
                   key={label}
-                  className="flex items-center gap-2 rounded-xl bg-white/10 px-3.5 py-2.5 text-sm font-semibold"
+                  className="flex items-center gap-2 rounded-xl bg-white/10 px-3 py-2 text-[13px] font-semibold sm:px-3.5 sm:py-2.5 sm:text-sm"
                 >
-                  <Icon aria-hidden className="size-[18px] shrink-0 text-yellow" />
+                  <Icon aria-hidden className="size-[16px] shrink-0 text-yellow sm:size-[18px]" />
                   {label}
                 </li>
               ))}
@@ -263,12 +263,12 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
             <Countdown target={departure?.startsAt ?? "2026-12-12T10:00:00+01:00"} />
           </div>
 
-          <figure className="absolute inset-0 m-0">
+          <figure className="pointer-events-none absolute inset-0 -z-10 m-0">
             <span
               aria-hidden
-              className="pointer-events-none absolute -inset-x-10 -inset-y-10 hidden bg-[radial-gradient(closest-side,rgba(252,185,44,0.28),transparent)] lg:block"
+              className="absolute -inset-x-10 -inset-y-10 hidden bg-[radial-gradient(closest-side,rgba(252,185,44,0.28),transparent)] lg:block"
             />
-            <div className="relative -z-10 h-full overflow-hidden">
+            <div className="relative h-full overflow-hidden">
               {tour?.image && (
                 <Image
                   src={tour.image.url}
@@ -284,27 +284,28 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
                 className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,34,75,0.45)_0%,rgba(4,34,75,0.72)_45%,#04224B_100%)] lg:bg-[linear-gradient(90deg,rgba(4,34,75,0.86)_0%,rgba(4,34,75,0.55)_46%,rgba(4,34,75,0.15)_100%)]"
               />
               {tour?.image && <PhotoCredit credit={tour.image.credit} />}
-              {departure && (
-                <figcaption
-                  className={`${serif} absolute top-24 right-4 z-[3] flex items-center gap-2.5 rounded-2xl bg-yellow px-3.5 py-2.5 text-[#04224B] shadow-[0_14px_30px_rgba(0,0,0,0.3)] lg:top-10 lg:right-6 lg:px-4 lg:py-3.5`}
-                >
-                  <span className="text-[32px] leading-none font-bold lg:text-[42px]">
-                    {new Intl.DateTimeFormat("es-ES", { day: "numeric", timeZone: TZ }).format(
-                      new Date(departure.startsAt),
-                    )}
-                  </span>
-                  <span className="text-[11px] leading-tight font-bold tracking-[0.1em] uppercase lg:text-[12px]">
-                    {new Intl.DateTimeFormat("es-ES", { month: "short", timeZone: TZ })
-                      .format(new Date(departure.startsAt))
-                      .replace(".", "")
-                      .toUpperCase()}
-                    <br />
-                    Diciembre
-                  </span>
-                </figcaption>
-              )}
             </div>
           </figure>
+
+          {departure && (
+            <div
+              className={`${serif} absolute top-24 right-4 z-[3] flex items-center gap-2.5 rounded-2xl bg-yellow px-3.5 py-2.5 text-[#04224B] shadow-[0_14px_30px_rgba(0,0,0,0.3)] lg:top-10 lg:right-6 lg:px-4 lg:py-3.5`}
+            >
+              <span className="text-[32px] leading-none font-bold lg:text-[42px]">
+                {new Intl.DateTimeFormat("es-ES", { day: "numeric", timeZone: TZ }).format(
+                  new Date(departure.startsAt),
+                )}
+              </span>
+              <span className="text-[11px] leading-tight font-bold tracking-[0.1em] uppercase lg:text-[12px]">
+                {new Intl.DateTimeFormat("es-ES", { month: "short", timeZone: TZ })
+                  .format(new Date(departure.startsAt))
+                  .replace(".", "")
+                  .toUpperCase()}
+                <br />
+                Diciembre
+              </span>
+            </div>
+          )}
         </div>
       </section>
 
