@@ -700,5 +700,5 @@ export const en: Dictionary = {
   "Lo que dicen de nosotros en Google Maps": "What people say about us on Google Maps",
   "Escribir una reseña": "Write a review",
   "Reseña de Google": "Google review",
-  "Tripcelona en Google Maps": "Tripcelona on Google Maps",
+  "{n} reseñas en Google": "{n} reviews on Google",
 };

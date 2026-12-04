@@ -705,5 +705,5 @@ export const ca: Dictionary = {
   "Lo que dicen de nosotros en Google Maps": "El que diuen de nosaltres a Google Maps",
   "Escribir una reseña": "Escriure una ressenya",
   "Reseña de Google": "Ressenya de Google",
-  "Tripcelona en Google Maps": "Tripcelona a Google Maps",
+  "{n} reseñas en Google": "{n} ressenyes a Google",
 };

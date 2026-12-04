@@ -116,18 +116,18 @@ export function Testimonials({
   locale = "es",
   reviews,
   reviewUrl,
-  mapsQuery,
+  summary,
 }: {
   locale?: string;
   reviews: Review[];
-  /** Business name for the keyless Google Maps embed (pin, rating and link to the reviews). */
-  mapsQuery?: string;
+  /** Average rating and review count shown on the Google Business Profile. */
+  summary?: { rating: number; count: number };
   /** "Write a review" link from Ajustes; also the way to the profile. */
   reviewUrl?: string | null;
 }) {
   const t = useT();
   const track = useRef<HTMLUListElement>(null);
-  if (reviews.length === 0 && !mapsQuery) return null;
+  if (reviews.length === 0) return null;
 
   const scrollBy = (dir: 1 | -1) => {
     const el = track.current;
@@ -185,16 +185,22 @@ export function Testimonials({
             </div>
           }
         />
-        {mapsQuery && (
-          <div className="mt-10 overflow-hidden rounded-3xl bg-secondary shadow-lg ring-1 ring-secondary ring-inset">
-            <iframe
-              title={t("Tripcelona en Google Maps")}
-              src={`https://maps.google.com/maps?q=${encodeURIComponent(mapsQuery)}&hl=${locale}&z=15&output=embed`}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="block aspect-[4/5] w-full border-0 sm:aspect-[16/7]"
-            />
-          </div>
+        {summary && (
+          <p className="mt-6 flex flex-wrap items-center gap-2 text-md text-secondary">
+            <GoogleG className="size-5" />
+            <span className="font-semibold text-primary">
+              {summary.rating.toLocaleString(locale, {
+                minimumFractionDigits: 1,
+                maximumFractionDigits: 1,
+              })}
+            </span>
+            <span className="flex gap-0.5" aria-hidden>
+              {Array.from({ length: 5 }, (_, i) => (
+                <Star key={i} className="size-4 fill-[#fcb92c] text-[#fcb92c]" />
+              ))}
+            </span>
+            <span>{t("{n} reseñas en Google", { n: summary.count })}</span>
+          </p>
         )}
         {reviews.length > 0 && (
           <ul
