@@ -199,10 +199,10 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
       {/* Hero ------------------------------------------------------------------ */}
       <section
         aria-labelledby="village-heading"
-        className="relative overflow-hidden bg-[#04224B] text-white lg:bg-[linear-gradient(180deg,#04224B_0%,#003882_100%)]"
+        className="relative isolate flex min-h-[560px] items-end overflow-hidden bg-[#04224B] text-white lg:min-h-[720px]"
       >
-        <div className="mx-auto flex max-w-[1120px] flex-col-reverse px-5 pb-14 lg:grid lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-10 lg:px-6 lg:pt-28 lg:pb-0">
-          <div className="relative z-[3] -mt-[190px] lg:mt-0 lg:pb-24">
+        <div className="mx-auto flex w-full max-w-[1120px] flex-col px-5 py-16 lg:px-6 lg:py-24">
+          <div className="relative z-[3] max-w-[720px]">
             <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-[13px] font-semibold">
               <i aria-hidden className="size-2 rounded-full bg-yellow" />
               {dayLabel}
@@ -263,30 +263,30 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
             <Countdown target={departure?.startsAt ?? "2026-12-12T10:00:00+01:00"} />
           </div>
 
-          <figure className="relative -mx-5 mb-0 h-[78vh] min-h-[520px] lg:mx-0 lg:h-auto lg:min-h-0 lg:aspect-[4/5] lg:max-h-[660px]">
+          <figure className="absolute inset-0 m-0">
             <span
               aria-hidden
               className="pointer-events-none absolute -inset-x-10 -inset-y-10 hidden bg-[radial-gradient(closest-side,rgba(252,185,44,0.28),transparent)] lg:block"
             />
-            <div className="relative h-full overflow-hidden lg:rounded-[28px] lg:shadow-[0_30px_70px_rgba(0,0,0,0.45),0_0_0_1px_rgba(255,255,255,0.12)]">
+            <div className="relative -z-10 h-full overflow-hidden">
               {tour?.image && (
                 <Image
                   src={tour.image.url}
                   alt={tour.image.alt || "Village de Noël de Le Barcarès"}
                   fill
                   priority
-                  sizes="(min-width: 1128px) 46vw, 100vw"
+                  sizes="100vw"
                   className="object-cover object-[center_45%] lg:object-[center_40%]"
                 />
               )}
               <div
                 aria-hidden
-                className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,34,75,0.55)_0%,rgba(4,34,75,0)_18%,rgba(4,34,75,0)_50%,#04224B_100%)] lg:hidden"
+                className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,34,75,0.35)_0%,rgba(4,34,75,0.55)_45%,rgba(4,34,75,0.96)_100%)]"
               />
               {tour?.image && <PhotoCredit credit={tour.image.credit} />}
               {departure && (
                 <figcaption
-                  className={`${serif} absolute top-[84px] right-5 flex items-center gap-2.5 rounded-2xl bg-yellow px-3.5 py-2.5 text-[#04224B] shadow-[0_14px_30px_rgba(0,0,0,0.3)] lg:top-auto lg:right-auto lg:bottom-12 lg:-left-6 lg:px-4 lg:py-3.5`}
+                  className={`${serif} absolute top-4 right-4 z-[3] flex items-center gap-2.5 rounded-2xl bg-yellow px-3.5 py-2.5 text-[#04224B] shadow-[0_14px_30px_rgba(0,0,0,0.3)] lg:top-8 lg:right-6 lg:px-4 lg:py-3.5`}
                 >
                   <span className="text-[32px] leading-none font-bold lg:text-[42px]">
                     {new Intl.DateTimeFormat("es-ES", { day: "numeric", timeZone: TZ }).format(

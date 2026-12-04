@@ -157,7 +157,10 @@ async function TourPageBody({
         <div className="mt-4 grid gap-x-12 gap-y-2 lg:grid-cols-[minmax(0,1fr)_380px]">
           <div className="min-w-0">
             <TourHero tour={tour} locale={locale} />
-            <Gallery images={tour.images} title={tour.title} />
+            <Gallery
+              images={tour.images.filter((img) => img.url !== (tour.image ?? tour.images[0])?.url)}
+              title={tour.title}
+            />
           </div>
 
           <aside
