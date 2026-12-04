@@ -77,7 +77,10 @@ function ReviewCard({ review }: { review: Review }) {
           </span>
           <span>
             <span className="block font-semibold text-primary">{review.author}</span>
-            <span className="block text-sm text-tertiary">{review.source}</span>
+            <span className="flex items-center gap-1.5 text-sm text-tertiary">
+              <GoogleG className="size-4" />
+              {t("Reseña de Google")}
+            </span>
           </span>
         </figcaption>
       </figure>
@@ -85,10 +88,46 @@ function ReviewCard({ review }: { review: Review }) {
   );
 }
 
-export function Testimonials({ reviews }: { reviews: Review[] }) {
+/** Google's four-colour "G", for the review source line and the section badge. */
+function GoogleG({ className }: { className?: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 48 48" className={className}>
+      <path
+        fill="#EA4335"
+        d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"
+      />
+      <path
+        fill="#4285F4"
+        d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.7l7.9-6.1z"
+      />
+      <path
+        fill="#34A853"
+        d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.1C6.6 42.6 14.6 48 24 48z"
+      />
+    </svg>
+  );
+}
+
+export function Testimonials({
+  locale = "es",
+  reviews,
+  reviewUrl,
+  mapsQuery,
+}: {
+  locale?: string;
+  reviews: Review[];
+  /** Business name for the keyless Google Maps embed (pin, rating and link to the reviews). */
+  mapsQuery?: string;
+  /** "Write a review" link from Ajustes; also the way to the profile. */
+  reviewUrl?: string | null;
+}) {
   const t = useT();
   const track = useRef<HTMLUListElement>(null);
-  if (reviews.length === 0) return null;
+  if (reviews.length === 0 && !mapsQuery) return null;
 
   const scrollBy = (dir: 1 | -1) => {
     const el = track.current;
@@ -108,41 +147,67 @@ export function Testimonials({ reviews }: { reviews: Review[] }) {
       <div className="container-site">
         <SectionHeader
           id="opiniones-heading"
-          eyebrow={t("Lo que dicen de nosotros")}
-          title={t("Opiniones")}
+          eyebrow={t("Reseñas de Google")}
+          title={t("Lo que dicen de nosotros en Google Maps")}
           action={
-            reviews.length > 1 ? (
-              <div className="flex gap-3">
-                <button
-                  type="button"
-                  aria-label={t("Opiniones anteriores")}
-                  onClick={() => scrollBy(-1)}
-                  className={arrow}
+            <div className="flex flex-wrap items-center gap-3">
+              {reviewUrl && (
+                <a
+                  href={reviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary shadow-xs ring-1 ring-primary ring-inset transition hover:bg-secondary"
                 >
-                  <ChevronLeft aria-hidden className="size-5" />
-                </button>
-                <button
-                  type="button"
-                  aria-label={t("Más opiniones")}
-                  onClick={() => scrollBy(1)}
-                  className={arrow}
-                >
-                  <ChevronRight aria-hidden className="size-5" />
-                </button>
-              </div>
-            ) : undefined
+                  <GoogleG className="size-5" />
+                  {t("Escribir una reseña")}
+                </a>
+              )}
+              {reviews.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    aria-label={t("Opiniones anteriores")}
+                    onClick={() => scrollBy(-1)}
+                    className={arrow}
+                  >
+                    <ChevronLeft aria-hidden className="size-5" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={t("Más opiniones")}
+                    onClick={() => scrollBy(1)}
+                    className={arrow}
+                  >
+                    <ChevronRight aria-hidden className="size-5" />
+                  </button>
+                </>
+              )}
+            </div>
           }
         />
-        <ul
-          ref={track}
-          tabIndex={0}
-          aria-label={t("Opiniones de clientes")}
-          className="mt-10 flex snap-x snap-mandatory items-stretch gap-6 overflow-x-auto scroll-smooth pb-6 [scrollbar-width:none] motion-reduce:scroll-auto [&::-webkit-scrollbar]:hidden"
-        >
-          {reviews.map((r) => (
-            <ReviewCard key={r.id} review={r} />
-          ))}
-        </ul>
+        {mapsQuery && (
+          <div className="mt-10 overflow-hidden rounded-3xl bg-secondary shadow-lg ring-1 ring-secondary ring-inset">
+            <iframe
+              title={t("Tripcelona en Google Maps")}
+              src={`https://maps.google.com/maps?q=${encodeURIComponent(mapsQuery)}&hl=${locale}&z=15&output=embed`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="block aspect-[4/5] w-full border-0 sm:aspect-[16/7]"
+            />
+          </div>
+        )}
+        {reviews.length > 0 && (
+          <ul
+            ref={track}
+            tabIndex={0}
+            aria-label={t("Opiniones de clientes")}
+            className="mt-10 flex snap-x snap-mandatory items-stretch gap-6 overflow-x-auto scroll-smooth pb-6 [scrollbar-width:none] motion-reduce:scroll-auto [&::-webkit-scrollbar]:hidden"
+          >
+            {reviews.map((r) => (
+              <ReviewCard key={r.id} review={r} />
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );

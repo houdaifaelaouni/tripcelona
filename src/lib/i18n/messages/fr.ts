@@ -715,4 +715,9 @@ export const fr: Dictionary = {
     "La vidéo d'accueil est la nôtre : nous l'avons tournée sur la Costa Brava.",
   "Las fotos de la web vienen de Wikimedia Commons, con licencia libre. Gracias a sus autores.":
     "Les photos du site viennent de Wikimedia Commons, sous licence libre. Merci à leurs auteurs.",
+  "Reseñas de Google": "Avis Google",
+  "Lo que dicen de nosotros en Google Maps": "Ce qu'on dit de nous sur Google Maps",
+  "Escribir una reseña": "Écrire un avis",
+  "Reseña de Google": "Avis Google",
+  "Tripcelona en Google Maps": "Tripcelona sur Google Maps",
 };
