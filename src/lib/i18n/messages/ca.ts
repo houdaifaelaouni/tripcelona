@@ -701,4 +701,9 @@ export const ca: Dictionary = {
     "El vídeo de portada és nostre: el vam gravar a la Costa Brava.",
   "Las fotos de la web vienen de Wikimedia Commons, con licencia libre. Gracias a sus autores.":
     "Les fotos del web vénen de Wikimedia Commons, amb llicència lliure. Gràcies als seus autors.",
+  "Reseñas de Google": "Ressenyes de Google",
+  "Lo que dicen de nosotros en Google Maps": "El que diuen de nosaltres a Google Maps",
+  "Escribir una reseña": "Escriure una ressenya",
+  "Reseña de Google": "Ressenya de Google",
+  "Tripcelona en Google Maps": "Tripcelona a Google Maps",
 };

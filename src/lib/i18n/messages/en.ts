@@ -696,4 +696,9 @@ export const en: Dictionary = {
     "The cover video is our own: we filmed it on the Costa Brava.",
   "Las fotos de la web vienen de Wikimedia Commons, con licencia libre. Gracias a sus autores.":
     "The photos on this site come from Wikimedia Commons, under free licences. Thanks to their authors.",
+  "Reseñas de Google": "Google reviews",
+  "Lo que dicen de nosotros en Google Maps": "What people say about us on Google Maps",
+  "Escribir una reseña": "Write a review",
+  "Reseña de Google": "Google review",
+  "Tripcelona en Google Maps": "Tripcelona on Google Maps",
 };

@@ -15,6 +15,7 @@ import { PhotoCards } from "@/components/tours/photo-cards";
 import { TourHero, loraVariable, serif } from "@/components/tours/tour-hero";
 import { TripRoute } from "@/components/tours/trip-route";
 import { Testimonials } from "@/components/home/testimonials";
+import { isGoogleReview } from "@/lib/content/reviews";
 import { BADGES, PAYMENT_METHODS } from "@/lib/brand-assets";
 import { Reveal } from "@/components/motion/reveal";
 import { getApprovedReviews } from "@/lib/content/queries";
@@ -261,7 +262,7 @@ async function TourPageBody({
         </div>
       </div>
 
-      <Testimonials reviews={reviews} />
+      <Testimonials reviews={reviews.filter(isGoogleReview)} />
 
       {related.length > 0 && (
         <section
