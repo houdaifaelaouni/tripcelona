@@ -28,7 +28,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { getPublishedTours } from "@/lib/tours/queries";
 
 /**
- * Home hero background: Tripcelona's own clip (IMG_7408, Costa Brava),
+ * Home hero background: Tripcelona's own clip (IMG_7394, Costa Brava),
  * self-hosted in public/video. Phones get the vertical cut; desktop a
  * landscape crop of the same shot.
  */
