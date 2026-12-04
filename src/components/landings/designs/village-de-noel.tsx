@@ -201,7 +201,7 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
         aria-labelledby="village-heading"
         className="relative isolate flex min-h-[560px] items-end overflow-hidden bg-[#04224B] text-white lg:min-h-[720px]"
       >
-        <div className="mx-auto flex w-full max-w-[1120px] flex-col px-5 py-16 lg:px-6 lg:py-24">
+        <div className="mx-auto flex w-full max-w-[1120px] flex-col px-5 pt-16 pb-32 md:pb-16 lg:px-6 lg:py-24">
           <div className="relative z-[3] max-w-[720px]">
             <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-[13px] font-semibold">
               <i aria-hidden className="size-2 rounded-full bg-yellow" />
@@ -281,12 +281,12 @@ export function VillageDeNoel({ tour, locale, meetingPoint }: LandingProps) {
               )}
               <div
                 aria-hidden
-                className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,34,75,0.35)_0%,rgba(4,34,75,0.55)_45%,rgba(4,34,75,0.96)_100%)]"
+                className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,34,75,0.45)_0%,rgba(4,34,75,0.72)_45%,#04224B_100%)] lg:bg-[linear-gradient(90deg,rgba(4,34,75,0.86)_0%,rgba(4,34,75,0.55)_46%,rgba(4,34,75,0.15)_100%)]"
               />
               {tour?.image && <PhotoCredit credit={tour.image.credit} />}
               {departure && (
                 <figcaption
-                  className={`${serif} absolute top-4 right-4 z-[3] flex items-center gap-2.5 rounded-2xl bg-yellow px-3.5 py-2.5 text-[#04224B] shadow-[0_14px_30px_rgba(0,0,0,0.3)] lg:top-8 lg:right-6 lg:px-4 lg:py-3.5`}
+                  className={`${serif} absolute top-24 right-4 z-[3] flex items-center gap-2.5 rounded-2xl bg-yellow px-3.5 py-2.5 text-[#04224B] shadow-[0_14px_30px_rgba(0,0,0,0.3)] lg:top-10 lg:right-6 lg:px-4 lg:py-3.5`}
                 >
                   <span className="text-[32px] leading-none font-bold lg:text-[42px]">
                     {new Intl.DateTimeFormat("es-ES", { day: "numeric", timeZone: TZ }).format(

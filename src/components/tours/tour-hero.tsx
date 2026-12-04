@@ -57,7 +57,7 @@ export function TourHero({ tour, locale }: { tour: TourDetail; locale: Locale })
           />
           <div
             aria-hidden
-            className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(4,34,75,0.35)_0%,rgba(4,34,75,0.55)_45%,rgba(4,34,75,0.95)_100%)]"
+            className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(4,34,75,0.45)_0%,rgba(4,34,75,0.72)_45%,#04224B_100%)] md:bg-[linear-gradient(180deg,rgba(4,34,75,0.35)_0%,rgba(4,34,75,0.58)_45%,rgba(4,34,75,0.97)_100%)]"
           />
         </>
       )}
