@@ -1,6 +1,8 @@
 import type { Dictionary } from "../translate";
 
 export const fr: Dictionary = {
+  "Village de Noël": "Village de Noël",
+  "Vídeo de fondo de Tripcelona": "Vidéo de fond de Tripcelona",
   "1 salida abierta para reservar": "1 départ ouvert à la réservation",
   "{n} salidas abiertas para reservar": "{n} départs ouverts à la réservation",
   "Abrir menú": "Ouvrir le menu",
@@ -95,7 +97,7 @@ export const fr: Dictionary = {
   "Guía local todo el día": "Guide local toute la journée",
   "Pago seguro con tarjeta": "Paiement sécurisé par carte",
   "Confirmación inmediata": "Confirmation immédiate",
-  "Cada domingo": "Chaque dimanche",
+  "Cada fin de semana": "Chaque week-end",
   "Excursiones desde {price} por persona": "Excursions dès {price} par personne",
   "Salidas desde Estació del Nord": "Départs depuis l'Estació del Nord",
   "Ver próximas salidas": "Voir les prochains départs",

@@ -29,6 +29,8 @@ export const primaryNav: NavItem[] = [
       { label: "Agenda de eventos", href: "/eventos" },
     ],
   },
+  // Campaign landing (Christmas market trip): lives at /l/village-de-noel.
+  { label: "Village de Noël", href: "/l/village-de-noel" },
   { label: "Sobre nosotros", href: "/sobre-nosotros" },
   { label: "Blog", href: "/blog" },
   { label: "FAQ", href: "/preguntas-frecuentes" },

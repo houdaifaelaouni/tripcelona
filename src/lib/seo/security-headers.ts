@@ -65,8 +65,9 @@ export function securityHeaders(env: {
     `media-src ${src("'self'", supabase, "https://assets.mixkit.co")}`,
     `font-src 'self' data:`,
     `connect-src ${src("'self'", supabase, supabaseWs, adConnect, vercel, local)}`,
-    // GTM preview mode and Google Ads conversion frames.
-    `frame-src ${src("https://www.googletagmanager.com", "https://td.doubleclick.net", vercel)}`,
+    // GTM preview mode and Google Ads conversion frames, plus the Vimeo player
+    // that plays the home hero background video.
+    `frame-src ${src("https://www.googletagmanager.com", "https://td.doubleclick.net", "https://player.vimeo.com", vercel)}`,
     `form-action ${src("'self'", "https://sis.redsys.es", "https://sis-t.redsys.es:25443", "https://*.paycomet.com", "https://checkout.stripe.com", local)}`,
     `frame-ancestors 'none'`,
     `base-uri 'self'`,

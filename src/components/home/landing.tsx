@@ -18,9 +18,8 @@ import {
   UserCheck,
   Users,
 } from "lucide-react";
-import Image, { getImageProps } from "next/image";
+import Image from "next/image";
 import { PhotoCredit } from "@/components/ui/photo-credit";
-import type { PhotoCredit as PhotoCreditData } from "@/lib/photos/library";
 import type { TourImage } from "@/lib/tours/types";
 import Link from "@/components/i18n/link";
 import { buttonClasses } from "@/components/ui/button";
@@ -94,16 +93,13 @@ const trust = [
 ] as const;
 
 /**
- * Full-bleed hero: a background video (when the owner sets one in the admin,
- * and the visitor has not asked for reduced motion) over the tour photo, which
- * is always the first paint so the video never blocks the page. The text sits
- * on a dark gradient for AA contrast; the next-departure card floats right.
+ * Full-bleed hero: a background video (when the owner has set one, and the
+ * visitor has not asked for reduced motion) over the navy section background.
+ * The text sits over it with a text shadow for AA contrast; the
+ * next-departure card floats right.
  */
 export function LandingHero({
-  photo,
-  videoSrc,
-  mobileVideo,
-  videoCredit,
+  videoEmbed,
   next,
   fromCents,
   title,
@@ -111,12 +107,8 @@ export function LandingHero({
   locale,
 }: {
   locale: Locale;
-  photo: TourImage | null;
-  videoSrc?: string;
-  /** Vertical clip + poster for phones only (< 768px); desktop never loads it. */
-  mobileVideo?: { webm: string; mp4: string; poster: string };
-  /** Credit shown for the background video. */
-  videoCredit?: PhotoCreditData;
+  /** Third-party player URL (e.g. Vimeo) used as the hero background. */
+  videoEmbed?: string;
   next: NextTrip;
   fromCents: number | null;
   title: string;
@@ -128,59 +120,36 @@ export function LandingHero({
       aria-labelledby="home-heading"
       className="relative isolate overflow-hidden bg-ink text-white"
     >
-      {photo ? (
-        mobileVideo ? (
-          <HeroPoster desktop={photo.url} mobile={mobileVideo.poster} />
-        ) : (
-          <Image
-            src={photo.url}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="-z-20 object-cover"
-          />
-        )
-      ) : null}
-      {(videoSrc || mobileVideo) && (
-        <video
-          className="absolute inset-0 -z-20 size-full object-cover motion-reduce:hidden"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
+      {videoEmbed ? (
+        <div
           aria-hidden
-          data-no-motion
+          className="pointer-events-none absolute inset-0 -z-20 overflow-hidden motion-reduce:hidden"
         >
-          {/* The browser picks the first matching source once, so phones get
-              the vertical clip and desktop skips it without downloading it. */}
-          {mobileVideo && (
-            <>
-              <source src={mobileVideo.webm} type="video/webm" media={MOBILE_MEDIA} />
-              <source src={mobileVideo.mp4} type="video/mp4" media={MOBILE_MEDIA} />
-            </>
-          )}
-          {videoSrc && (
-            <source
-              src={videoSrc}
-              type={videoSrc.toLowerCase().includes(".webm") ? "video/webm" : "video/mp4"}
-              media={mobileVideo ? "(min-width: 768px)" : undefined}
-            />
-          )}
-        </video>
-      )}
-      {/* The phone clip is Tripcelona's own footage, so the credit is desktop-only. */}
-      <PhotoCredit
-        credit={videoSrc ? (videoCredit ?? photo?.credit) : photo?.credit}
-        className={mobileVideo ? "hidden md:block" : undefined}
-      />
+          {/* Vimeo's background=1 mode needs a paid plan and errors on free
+              accounts, so this is the standard player muted and looping. The
+              frame keeps the clip's 9:16 shape and is sized from whichever
+              side needs to grow to cover the hero: by height on a phone
+              (portrait hero), by width from md up. Never both, or the player
+              letterboxes the clip and leaves bare bands above and below it. */}
+          <iframe
+            src={videoEmbed}
+            title={t("Vídeo de fondo de Tripcelona")}
+            tabIndex={-1}
+            allow="autoplay; fullscreen; picture-in-picture"
+            referrerPolicy="strict-origin-when-cross-origin"
+            className="absolute top-1/2 left-1/2 aspect-[9/16] h-full w-auto -translate-x-1/2 -translate-y-1/2 border-0 md:h-auto md:w-full"
+          />
+          {/* A breath of the Tripcelona blue over the footage, between the clip
+              and the copy, so the white text sits on the brand tone. */}
+          <span className="absolute inset-0 bg-blue/15" />
+        </div>
+      ) : null}
       <div className="container-site grid min-h-[600px] items-end gap-10 pt-24 pb-14 md:min-h-[680px] md:pb-20 lg:grid-cols-[1.4fr_1fr]">
         {/* No dark overlay on the photo: a text shadow keeps the white copy readable. */}
         <div className="[text-shadow:0_1px_3px_rgb(0_0_0/0.6),0_2px_20px_rgb(0_0_0/0.45)]">
           <p className="inline-flex items-center gap-2 rounded-full bg-white/10 py-1 pr-3 pl-1 text-xs font-medium ring-1 ring-white/25 backdrop-blur ring-inset">
             <span className="rounded-full bg-white px-2 py-0.5 text-ink [text-shadow:none]">
-              {t("Cada domingo")}
+              {t("Cada fin de semana")}
             </span>
             {fromCents !== null
               ? t("Excursiones desde {price} por persona", {
@@ -577,23 +546,5 @@ export function GroupsBanner({
         </div>
       </div>
     </section>
-  );
-}
-
-const MOBILE_MEDIA = "(max-width: 767px)";
-
-/** Hero poster with art direction: the vertical frame on phones, the wide one on desktop. */
-function HeroPoster({ desktop, mobile }: { desktop: string; mobile: string }) {
-  const common = { alt: "", fill: true, priority: true, sizes: "100vw" } as const;
-  const {
-    props: { srcSet: mobileSrcSet },
-  } = getImageProps({ ...common, src: mobile });
-  const { props } = getImageProps({ ...common, src: desktop });
-  return (
-    <picture>
-      <source media={MOBILE_MEDIA} srcSet={mobileSrcSet} />
-      {/* eslint-disable-next-line jsx-a11y/alt-text */}
-      <img {...props} className="-z-20 object-cover" />
-    </picture>
   );
 }

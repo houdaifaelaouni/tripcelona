@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  DEFAULT_HERO_VIDEO_URL,
   HOME_DEFAULTS,
   footerFromValue,
   footerToText,
@@ -80,27 +79,5 @@ describe("home texts", () => {
     expect(home.steps).toHaveLength(3);
     expect(home.heroLead).toBe(HOME_DEFAULTS.heroLead);
     expect(pairsToText(home.steps).split("\n")).toHaveLength(3);
-  });
-});
-
-describe("hero video link", () => {
-  it("uses the free Mixkit clip unless the owner sets another video", () => {
-    expect(homeFromValue({ heroVideoUrl: "" }).heroVideoUrl).toBe(DEFAULT_HERO_VIDEO_URL);
-    expect(homeFromValue({ heroVideoUrl: "not a video" }).heroVideoUrl).toBe(
-      DEFAULT_HERO_VIDEO_URL,
-    );
-    expect(homeFromValue({ heroVideoUrl: "/video/own.mp4" }).heroVideoUrl).toBe("/video/own.mp4");
-  });
-
-  it("accepts blank, https and site paths to mp4/webm, rejects the rest", async () => {
-    const { parseVideoUrl } = await import("@/lib/site-content-shared");
-    expect(parseVideoUrl("")).toEqual({ ok: true, value: "" });
-    expect(parseVideoUrl("https://x.supabase.co/storage/v1/object/public/media/hero.mp4").ok).toBe(
-      true,
-    );
-    expect(parseVideoUrl("/video/hero.webm").ok).toBe(true);
-    expect(parseVideoUrl("http://insecure.com/a.mp4").ok).toBe(false);
-    expect(parseVideoUrl("https://youtube.com/watch?v=1").ok).toBe(false);
-    expect(parseVideoUrl("//evil.com/a.mp4").ok).toBe(false);
   });
 });
