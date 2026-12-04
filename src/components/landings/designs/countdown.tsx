@@ -19,7 +19,15 @@ function parts(msLeft: number): number[] {
  * placeholders on the server and fills them after mount, so the static and the
  * client tree always match.
  */
-export function Countdown({ target }: { target: string }) {
+export function Countdown({
+  target,
+  label = "Cuenta atrás para la salida",
+  units = UNITS,
+}: {
+  target: string;
+  label?: string;
+  units?: readonly string[];
+}) {
   const [left, setLeft] = useState<number[] | null>(null);
 
   useEffect(() => {
@@ -32,8 +40,8 @@ export function Countdown({ target }: { target: string }) {
   }, [target]);
 
   return (
-    <div className="mt-6 flex gap-2.5" aria-label="Cuenta atrás para la salida">
-      {UNITS.map((unit, i) => (
+    <div className="mt-6 flex gap-2.5" aria-label={label}>
+      {units.map((unit, i) => (
         <div key={unit} className="flex-1 rounded-xl bg-white/8 px-3 py-2 text-center">
           <b className="block text-[22px] font-bold text-white tabular-nums">
             {left ? String(left[i]).padStart(2, "0") : "00"}

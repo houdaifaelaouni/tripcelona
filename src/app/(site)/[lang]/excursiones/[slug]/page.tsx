@@ -1,17 +1,5 @@
 import type { Metadata } from "next";
-import {
-  ArrowRight,
-  Bus,
-  Check,
-  Clock,
-  CreditCard,
-  Mail,
-  MapPin,
-  Mountain,
-  Tag,
-  Timer,
-  X,
-} from "lucide-react";
+import { ArrowRight, Check, CreditCard, Mail, X } from "lucide-react";
 import Image from "next/image";
 import Link from "@/components/i18n/link";
 import { notFound } from "next/navigation";
@@ -23,8 +11,8 @@ import { RichText } from "@/components/content/rich-text";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbJsonLd, faqJsonLd, tourJsonLd } from "@/lib/seo/json-ld";
 import { WhatsAppCta } from "@/components/tours/empty-state";
-import { Gallery } from "@/components/tours/gallery";
-import { TourHero } from "@/components/tours/tour-hero";
+import { PhotoCards } from "@/components/tours/photo-cards";
+import { TourHero, loraVariable, serif } from "@/components/tours/tour-hero";
 import { TripRoute } from "@/components/tours/trip-route";
 import { Testimonials } from "@/components/home/testimonials";
 import { BADGES, PAYMENT_METHODS } from "@/lib/brand-assets";
@@ -37,13 +25,7 @@ import { site } from "@/lib/site";
 import { createT } from "@/lib/i18n/translate";
 import { pageMeta } from "@/lib/i18n/seo";
 import { isLocale, localizePath, type Locale } from "@/lib/i18n/config";
-import {
-  departureMinutes,
-  formatDateLong,
-  formatDuration,
-  formatPrice,
-  formatTime,
-} from "@/lib/tours/format";
+import { formatDateLong, formatPrice, formatTime } from "@/lib/tours/format";
 import { getLiveDepartures } from "@/lib/booking/queries";
 import { getPublishedTours, getTourBySlug, getTourSlugs, relatedTours } from "@/lib/tours/queries";
 import type { TourDetail } from "@/lib/tours/types";
@@ -108,9 +90,12 @@ async function TourPageBody({
   ]);
   const related = relatedTours(published, tour);
   const next = tour.departures.find((d) => d.status === "open") ?? null;
+  // The cover is the hero photo; the rest become the "Qué vas a vivir" cards.
+  const cover = tour.image ?? tour.images[0];
+  const photos = tour.images.filter((img) => img.url !== cover?.url);
 
   return (
-    <article className="pt-6 md:pt-8">
+    <article>
       <TrackOnMount
         name="ViewContent"
         items={[
@@ -133,50 +118,39 @@ async function TourPageBody({
           ...(faqJsonLd(tour.faqs) ? [faqJsonLd(tour.faqs)!] : []),
         ]}
       />
-      <div className="container-detail">
-        <nav aria-label={t("Ruta de navegación")} className="text-sm font-medium text-tertiary">
-          <ol className="flex flex-wrap gap-1">
-            <li>
-              <Link href="/" className="underline-offset-2 hover:underline">
-                {t("Inicio")}
-              </Link>{" "}
-              /
-            </li>
-            <li>
-              <Link href="/ofertas-de-viajes" className="underline-offset-2 hover:underline">
-                {t("Ofertas de viajes")}
-              </Link>{" "}
-              /
-            </li>
-            <li aria-current="page" className="font-semibold text-brand-secondary">
-              {tour.area ?? tour.title}
-            </li>
-          </ol>
-        </nav>
+      <TourHero tour={tour} locale={locale} />
 
-        <div className="mt-4 grid gap-x-12 gap-y-2 lg:grid-cols-[minmax(0,1fr)_380px]">
-          <div className="min-w-0">
-            <TourHero tour={tour} locale={locale} />
-            <Gallery
-              images={tour.images.filter((img) => img.url !== (tour.image ?? tour.images[0])?.url)}
-              title={tour.title}
-            />
-          </div>
+      <div className={`${loraVariable} container-detail`}>
+        <div className="grid gap-x-12 lg:grid-cols-[minmax(0,1fr)_380px]">
+          {photos.length > 0 && (
+            <section
+              aria-labelledby="vivir-heading"
+              className="min-w-0 pt-12 pb-4 md:pt-[72px] lg:col-start-1 lg:row-start-1"
+            >
+              <p className="text-[13px] font-bold tracking-[0.14em] text-[#0072A8] uppercase">
+                {t("Qué vas a vivir")}
+              </p>
+              <h2
+                id="vivir-heading"
+                className={`${serif} mt-2 text-[clamp(28px,4vw,40px)] leading-[1.15] font-bold text-blue`}
+              >
+                {tour.area ? t("Así es {area}", { area: tour.area }) : t("Lo más destacado")}
+              </h2>
+              <div className="mt-7">
+                <PhotoCards images={photos} captions={tour.highlights} title={tour.title} />
+              </div>
+            </section>
+          )}
 
           <aside
             id="reservar"
             aria-label={t("Reserva")}
-            className="order-3 mt-6 scroll-mt-24 border-t border-secondary pt-8 lg:order-none lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:self-start lg:border-0 lg:pt-0 lg:sticky lg:top-28"
+            className="mt-10 scroll-mt-24 lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-[72px] lg:self-start"
           >
             <BookingPanel tour={tour} locale={locale} />
           </aside>
 
-          <div className="min-w-0 divide-y divide-secondary lg:col-start-1">
-            <div className="pb-8">
-              <KeyFacts tour={tour} locale={locale} />
-              {tour.summary && <p className="mt-6 text-lg text-tertiary">{tour.summary}</p>}
-            </div>
-
+          <div className="min-w-0 divide-y divide-secondary pt-4 lg:col-start-1 lg:row-start-2">
             <Section title={t("Programa del viaje")}>
               <TripRoute stops={tour.itinerary} fallback={tour.area ?? tour.title} />
             </Section>
@@ -187,7 +161,7 @@ async function TourPageBody({
               </Section>
             )}
 
-            {tour.highlights.length > 0 && (
+            {tour.highlights.length > photos.length && (
               <Section title={t("Lo más destacado")}>
                 <List items={tour.highlights} kind="yes" columns />
               </Section>
@@ -380,73 +354,39 @@ function List({
   );
 }
 
-/** Mobile only: price and a jump to the dates, stuck to the bottom while the tour is in view. */
+/**
+ * Mobile only, as in the v2 mock: the price in Lora with the next date under
+ * it and a yellow "Reservar" pill that jumps to the dates.
+ */
 function MobileBookingBar({ tour, locale }: { tour: TourDetail; locale: Locale }) {
   const t = createT(locale);
-  const price = tour.departures.find((d) => d.status === "open")?.priceCents ?? tour.priceFromCents;
+  const next = tour.departures.find((d) => d.status === "open") ?? null;
+  const price = next?.priceCents ?? tour.priceFromCents;
   return (
-    <div className="sticky bottom-0 z-30 mt-8 border-t border-secondary bg-primary shadow-lg lg:hidden">
-      <div className="container-detail flex items-center justify-between gap-4 py-3">
-        <p>
-          {price !== null ? (
-            <>
-              <span className="text-sm text-tertiary">{t("Desde")} </span>
-              <span className="font-semibold">{formatPrice(price, locale)}</span>
-              <span className="text-sm text-tertiary"> / {t("persona")}</span>
-            </>
-          ) : (
-            <span className="text-sm text-tertiary">{t("Nuevas fechas próximamente")}</span>
-          )}
-        </p>
-        <ButtonLink href="#reservar" size="md">
-          {t("Ver fechas")}
+    <div className="sticky bottom-0 z-30 mt-8 bg-white shadow-[0_-6px_24px_rgba(4,34,75,0.15)] lg:hidden">
+      <div className="container-detail flex items-center justify-between gap-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))]">
+        {price !== null ? (
+          <p className="min-w-0">
+            <b className={`${serif} block text-[24px] leading-none font-bold text-blue`}>
+              {formatPrice(price, locale)}
+            </b>
+            <small className="block truncate text-[12px] leading-tight text-[#545E67] first-letter:uppercase">
+              {next ? formatDateLong(next.startsAt, locale) : t("por persona")}
+            </small>
+          </p>
+        ) : (
+          <p className="text-sm text-tertiary">{t("Nuevas fechas próximamente")}</p>
+        )}
+        <ButtonLink
+          href="#reservar"
+          size="md"
+          shape="pill"
+          className="min-h-12 shrink-0 bg-yellow px-5 font-bold text-[#04224B] hover:bg-yellow/90"
+        >
+          {next ? t("Reservar") : t("Ver fechas")}
         </ButtonLink>
       </div>
     </div>
-  );
-}
-
-function KeyFacts({ tour, locale }: { tour: TourDetail; locale: Locale }) {
-  const t = createT(locale);
-  const next = tour.departures[0];
-  const minutes = tour.durationMinutes ?? (next ? departureMinutes(next) : null);
-  const price = tour.departures.find((d) => d.status === "open")?.priceCents ?? tour.priceFromCents;
-  const facts = [
-    { icon: MapPin, label: t("Zona"), value: tour.area },
-    {
-      icon: Clock,
-      label: t("Horario"),
-      value: next
-        ? `${t("Salida {time}", { time: formatTime(next.startsAt, locale) })}${next.endsAt ? ` · ${t("regreso aprox. {time}", { time: formatTime(next.endsAt, locale) })}` : ""}`
-        : null,
-    },
-    { icon: Timer, label: t("Duración"), value: minutes ? formatDuration(minutes) : null },
-    { icon: Mountain, label: t("Dificultad"), value: tour.difficulty ? t(tour.difficulty) : null },
-    { icon: Bus, label: t("Salida desde"), value: "Estació del Nord, Barcelona" },
-    {
-      icon: Tag,
-      label: t("Precio por persona"),
-      value: price != null ? `${t("Desde")} ${formatPrice(price, locale)}` : null,
-    },
-  ].filter((f): f is typeof f & { value: string } => Boolean(f.value));
-
-  return (
-    <dl className="grid gap-3 sm:grid-cols-2">
-      {facts.map(({ icon: Icon, label, value }) => (
-        <div
-          key={label}
-          className="relative flex min-h-[78px] min-w-0 flex-col justify-center rounded-[18px] border border-[#E5EAEE] bg-primary py-4 pr-4 pl-[72px] shadow-[0_8px_24px_rgba(4,34,75,0.06)]"
-        >
-          <dt className="text-xs font-semibold tracking-[0.08em] text-[#5B6878] uppercase">
-            <span className="absolute top-1/2 left-4 flex size-11 -translate-y-1/2 items-center justify-center rounded-[12px] bg-[#EBF6FE] text-cyan">
-              <Icon aria-hidden className="size-5" />
-            </span>
-            {label}
-          </dt>
-          <dd className="mt-0.5 text-[15px] font-semibold text-[#04224B]">{value}</dd>
-        </div>
-      ))}
-    </dl>
   );
 }
 
