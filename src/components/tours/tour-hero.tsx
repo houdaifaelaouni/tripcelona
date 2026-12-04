@@ -72,7 +72,13 @@ export function TourHero({ tour, locale }: { tour: TourDetail; locale: Locale })
           className={`${serif} mt-4 max-w-[760px] text-[clamp(30px,4.2vw,54px)] leading-[1.08] font-bold tracking-[-0.02em] [text-shadow:0_2px_24px_rgba(4,34,75,0.45)]`}
         >
           {head}
-          {tail && <em className="mt-1 block text-yellow italic">{tail}</em>}
+          {tail && (
+            <>
+              {/* Keeps the full title ("Head: tail") for screen readers and search engines. */}
+              <span className="sr-only">: </span>
+              <em className="mt-1 block text-yellow italic">{tail}</em>
+            </>
+          )}
         </h1>
         {tour.area && (
           <p className="mt-4 flex items-center gap-1.5 text-sm font-medium text-white/85">

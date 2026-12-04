@@ -1,6 +1,15 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { E2E } from "./constants";
+
+/**
+ * Wait for the page to finish loading. The home hero streams a Vimeo clip,
+ * so the network never goes idle there: give it a few seconds, then move on.
+ */
+async function settle(page: Page) {
+  await page.waitForLoadState("load");
+  await page.waitForLoadState("networkidle", { timeout: 5_000 }).catch(() => {});
+}
 
 /** Key public pages (US-36, US-37). Content pages may be empty on a seed-only database. */
 const PAGES = [
@@ -20,7 +29,7 @@ test.describe("accessibility (axe, WCAG 2.2 AA)", () => {
   for (const path of [...PAGES, "/admin/login"]) {
     test(`no critical or serious issues on ${path}`, async ({ page }) => {
       await page.goto(path);
-      await page.waitForLoadState("networkidle");
+      await settle(page);
       const { violations } = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
         .analyze();
@@ -64,7 +73,7 @@ test("keyboard: skip link moves focus to the main content", async ({ page }) => 
 
 test("keyboard: the departure picker and booking button are reachable", async ({ page }) => {
   await page.goto(`/excursiones/${E2E.tourSlug}`);
-  await page.waitForLoadState("networkidle"); // live dates replace the cached list once streamed
+  await settle(page); // live dates replace the cached list once streamed
   await page.locator("input[name=salida]:not([disabled])").first().focus();
   await page.keyboard.press("Space");
   await expect(page.locator("input[name=salida]:checked")).toHaveCount(1);
@@ -88,7 +97,7 @@ test("no Content-Security-Policy violations on public pages", async ({ page }) =
   });
   for (const path of [...PAGES, "/admin/login"]) {
     await page.goto(path);
-    await page.waitForLoadState("networkidle");
+    await settle(page);
   }
   expect(violations).toEqual([]);
 });
