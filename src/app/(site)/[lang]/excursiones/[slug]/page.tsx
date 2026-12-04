@@ -356,7 +356,7 @@ function List({
 
 /**
  * Mobile only, as in the v2 mock: the price in Lora with the next date under
- * it and a yellow "Reservar" pill that jumps to the dates.
+ * it and a yellow "Reservar plaza" pill that jumps to the dates.
  */
 function MobileBookingBar({ tour, locale }: { tour: TourDetail; locale: Locale }) {
   const t = createT(locale);
@@ -383,7 +383,7 @@ function MobileBookingBar({ tour, locale }: { tour: TourDetail; locale: Locale }
           shape="pill"
           className="min-h-12 shrink-0 bg-yellow px-5 font-bold text-[#04224B] hover:bg-yellow/90"
         >
-          {next ? t("Reservar") : t("Ver fechas")}
+          {next ? t("Reservar plaza") : t("Ver fechas")}
         </ButtonLink>
       </div>
     </div>

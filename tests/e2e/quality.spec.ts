@@ -80,13 +80,13 @@ test("keyboard: the departure picker and booking button are reachable", async ({
   for (let i = 0; i < 6; i++) {
     if (
       await page
-        .getByRole("button", { name: "Reservar" })
+        .getByRole("button", { name: "Reservar plaza" })
         .evaluate((b) => b === document.activeElement)
     )
       break;
     await page.keyboard.press("Tab");
   }
-  await expect(page.getByRole("button", { name: "Reservar" })).toBeFocused();
+  await expect(page.getByRole("button", { name: "Reservar plaza" })).toBeFocused();
 });
 
 test("no Content-Security-Policy violations on public pages", async ({ page }) => {

@@ -30,8 +30,8 @@ test.describe("languages", () => {
   test("tour page keeps the language through links", async ({ page }) => {
     await page.goto(`/en/excursiones/${E2E.tourSlug}`);
     await expect(page.getByRole("heading", { name: "Trip programme" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Book", exact: true })).toBeVisible();
-    await page.getByRole("button", { name: "Book", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Book a seat", exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Book a seat", exact: true }).click();
     await page.waitForURL(/\/en\/reservar\?/);
     await expect(page.getByRole("heading", { name: "Checkout" })).toBeVisible();
   });

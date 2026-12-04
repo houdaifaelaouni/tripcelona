@@ -24,7 +24,7 @@ test.describe("booking", () => {
     await expect(page.locator("input[name=salida]:not([disabled])").last()).toBeChecked();
     await page.getByRole("button", { name: "Añadir uno (Viajeros)" }).click();
     await expect(page.locator("input[name=personas]")).toHaveValue("2");
-    await page.getByRole("button", { name: "Reservar" }).click();
+    await page.getByRole("button", { name: "Reservar plaza" }).click();
     await page.waitForURL(/\/reservar\?/);
 
     await page.locator("input[name=name]").fill("Prueba E2E");

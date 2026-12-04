@@ -133,7 +133,7 @@ export function DeparturePicker({
       )}
 
       <button type="submit" className={buttonClasses({ size: "lg" }, "mt-4 w-full")}>
-        {t("Reservar")}
+        {t("Reservar plaza")}
       </button>
       {current && (
         <AddToCartButton
