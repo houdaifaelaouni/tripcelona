@@ -98,8 +98,16 @@ const trust = [
  * The text sits over it with a text shadow for AA contrast; the
  * next-departure card floats right.
  */
+const MOBILE_MEDIA = "(max-width: 767px)";
+
+type HeroVideo = {
+  src: string;
+  poster: string;
+  mobile: { webm: string; mp4: string; poster: string };
+};
+
 export function LandingHero({
-  videoEmbed,
+  video,
   next,
   fromCents,
   title,
@@ -107,8 +115,8 @@ export function LandingHero({
   locale,
 }: {
   locale: Locale;
-  /** Third-party player URL (e.g. Vimeo) used as the hero background. */
-  videoEmbed?: string;
+  /** Self-hosted background clip: landscape for desktop, vertical cut for phones. */
+  video?: HeroVideo;
   next: NextTrip;
   fromCents: number | null;
   title: string;
@@ -120,25 +128,30 @@ export function LandingHero({
       aria-labelledby="home-heading"
       className="relative isolate overflow-hidden bg-ink text-white"
     >
-      {videoEmbed ? (
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -z-20 overflow-hidden motion-reduce:hidden"
-        >
-          {/* Vimeo's background=1 mode needs a paid plan and errors on free
-              accounts, so this is the standard player muted and looping. The
-              frame keeps the clip's 9:16 shape and is sized from whichever
-              side needs to grow to cover the hero: by height on a phone
-              (portrait hero), by width from md up. Never both, or the player
-              letterboxes the clip and leaves bare bands above and below it. */}
-          <iframe
-            src={videoEmbed}
-            title={t("Vídeo de fondo de Tripcelona")}
-            tabIndex={-1}
-            allow="autoplay; fullscreen; picture-in-picture"
-            referrerPolicy="strict-origin-when-cross-origin"
-            className="absolute top-1/2 left-1/2 aspect-[9/16] h-full w-auto -translate-x-1/2 -translate-y-1/2 border-0 md:h-auto md:w-full"
-          />
+      {video ? (
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 overflow-hidden">
+          {/* First paint and reduced-motion fallback: the clip's first frame,
+              vertical on phones, landscape from md up. */}
+          <picture>
+            <source media={MOBILE_MEDIA} srcSet={video.mobile.poster} />
+            <img src={video.poster} alt="" className="absolute inset-0 size-full object-cover" />
+          </picture>
+          {/* Tripcelona's own clip, self-hosted. The browser picks the first
+              matching source once, so phones get the vertical cut and desktop
+              never downloads it. */}
+          <video
+            className="absolute inset-0 size-full object-cover motion-reduce:hidden"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            data-no-motion
+          >
+            <source src={video.mobile.webm} type="video/webm" media={MOBILE_MEDIA} />
+            <source src={video.mobile.mp4} type="video/mp4" media={MOBILE_MEDIA} />
+            <source src={video.src} type="video/mp4" />
+          </video>
           {/* A breath of the Tripcelona blue over the footage, between the clip
               and the copy, so the white text sits on the brand tone. */}
           <span className="absolute inset-0 bg-blue/15" />

@@ -17,6 +17,10 @@ test.describe("languages", () => {
       expect(alternates).toBeGreaterThanOrEqual(5);
       await page.goto(`/${lang}/ofertas-de-viajes`);
       await expect(page.getByRole("button", { name: /./ }).first()).toBeVisible();
+      // Let the 0.4s route-enter fade on <main> finish, or axe reads half-faded text.
+      await page.waitForLoadState("networkidle", { timeout: 5_000 }).catch(() => {});
+      await expect(page.locator("main")).toHaveCSS("opacity", "1");
+      await page.waitForTimeout(500);
       const results = await new AxeBuilder({ page }).analyze();
       expect(results.violations).toEqual([]);
       void button;
