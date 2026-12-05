@@ -712,4 +712,11 @@ export const it: Dictionary = {
   "Revisa bien tu email: te enviaremos ahí tu billete, que tendrás que mostrar el día de la excursión.": "Controlla bene la tua email: ti invieremo lì il biglietto, che dovrai mostrare il giorno della gita.",
   "Cancelación gratuita hasta 14 días antes del viaje (reembolso del 100 %).": "Cancellazione gratuita fino a 14 giorni prima del viaggio (rimborso del 100%).",
   "A partir de entonces, no hay reembolso.": "Dopo questa data non è previsto alcun rimborso.",
+  "EXCELENTE": "ECCELLENTE",
+  "MUY BUENO": "MOLTO BUONO",
+  "BUENO": "BUONO",
+  "Basado en {n} reseñas": "Basato su {n} recensioni",
+  "Más reseñas de Google": "Altre recensioni Google",
+  "Reseñas destacadas": "Recensioni in evidenza",
+  "Lo que dicen de esta excursión en Google": "Cosa dicono di questa gita su Google",
 };

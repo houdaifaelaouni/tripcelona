@@ -15,7 +15,8 @@ import { PhotoCards } from "@/components/tours/photo-cards";
 import { TourHero, loraVariable, serif } from "@/components/tours/tour-hero";
 import { TripRoute } from "@/components/tours/trip-route";
 import { Testimonials } from "@/components/home/testimonials";
-import { isGoogleReview, uniqueReviews } from "@/lib/content/reviews";
+import { isGoogleReview, ratingSummary, uniqueReviews } from "@/lib/content/reviews";
+import { getSiteSettings } from "@/lib/settings";
 import { BADGES, PAYMENT_METHODS } from "@/lib/brand-assets";
 import { Reveal } from "@/components/motion/reveal";
 import { getApprovedReviews } from "@/lib/content/queries";
@@ -85,10 +86,12 @@ async function TourPageBody({
   const t = createT(locale);
   const tour = await getTourBySlug(slug, locale);
   if (!tour) notFound();
-  const [published, reviews] = await Promise.all([
+  const [published, reviews, settings] = await Promise.all([
     getPublishedTours(locale),
     getApprovedReviews().catch(() => []),
+    getSiteSettings(),
   ]);
+  const googleReviews = reviews.filter(isGoogleReview);
   const related = relatedTours(published, tour);
   const next = tour.departures.find((d) => d.status === "open") ?? null;
   // The cover is the hero photo; the rest become the "Qué vas a vivir" cards.
@@ -269,7 +272,11 @@ async function TourPageBody({
       </div>
 
       <Testimonials
-        reviews={uniqueReviews(reviews.filter((r) => isGoogleReview(r) && r.tourId === tour.id))}
+        reviews={uniqueReviews(googleReviews.filter((r) => r.tourId === tour.id))}
+        title={t("Lo que dicen de esta excursión en Google")}
+        summary={ratingSummary(googleReviews)}
+        reviewUrl={settings.reviewUrl}
+        locale={locale}
       />
 
       {related.length > 0 && (
