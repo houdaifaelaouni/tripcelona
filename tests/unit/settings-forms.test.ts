@@ -67,7 +67,17 @@ describe("legalTokens", () => {
       titular: "Empresa SL",
     });
     expect(t.nif).toBeUndefined();
-    expect(t.domicilio).toBeUndefined();
+  });
+
+  it("shows the street address only on the Aviso legal page", () => {
+    const s = settingsFromRows([
+      { key: "legal_identity", value: { titular: "Empresa SL", domicilio: "Calle Falsa 1" } },
+    ]);
+    expect(legalTokens(s).domicilio).toBe("Barcelona, España");
+    expect(legalTokens(s, { address: true }).domicilio).toBe("Calle Falsa 1");
+    expect(legalTokens(settingsFromRows([]), { address: true }).domicilio).toBe(
+      "Barcelona, España",
+    );
   });
 });
 

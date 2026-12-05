@@ -4,12 +4,20 @@
  * contact data moves to the `settings` table so the owner can edit it.
  */
 
+/**
+ * Public contact phone (also WhatsApp). Change it here only: links, emails,
+ * ticket PDFs and the fallback for Admin > Ajustes all derive from it.
+ * The production value also lives in the `settings` table (phone/whatsapp).
+ */
+const PHONE = "+34 666 69 69 54";
+const PHONE_DIGITS = PHONE.replace(/[^\d]/g, "");
+
 export const site = {
   name: "Tripcelona",
   tagline: "Excursiones en grupo por Cataluña",
-  phoneDisplay: "+34 666 69 69 54",
-  phoneHref: "tel:+34666696954",
-  whatsappHref: "https://wa.me/34666696954",
+  phoneDisplay: PHONE,
+  phoneHref: `tel:+${PHONE_DIGITS}`,
+  whatsappHref: `https://wa.me/${PHONE_DIGITS}`,
   // TODO(PO): branded contact email. The live site shows a personal Gmail,
   // which PRD §5.5 says must be replaced, so no email is published here.
   email: null as string | null,
