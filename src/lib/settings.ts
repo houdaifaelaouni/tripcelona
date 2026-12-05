@@ -138,12 +138,23 @@ export function whatsappLink(settings: SiteSettings, message?: string): string {
     : settings.whatsappHref;
 }
 
-/** Values for `[tripola dato="x"]` tokens in the legal pages. */
-export function legalTokens(s: SiteSettings): Record<string, string> {
+/** The only public page that shows the company's street address. */
+export const AVISO_LEGAL_SLUG = "aviso-legal";
+
+/**
+ * Values for `[tripola dato="x"]` tokens in the legal pages. The street
+ * address is the owner's private one, so it is only filled in on the Aviso
+ * legal page (owner rule, 2026-12-05); other pages just say the city.
+ */
+export function legalTokens(
+  s: SiteSettings,
+  { address = false }: { address?: boolean } = {},
+): Record<string, string> {
   const t: Record<string, string> = { web: "tripcelona.com", telefono: s.phoneDisplay };
   if (s.email) t.email = s.email;
   if (s.legal.titular) t.titular = s.legal.titular;
   if (s.legal.nif) t.nif = s.legal.nif;
-  if (s.legal.domicilio) t.domicilio = s.legal.domicilio;
+  if (address && s.legal.domicilio) t.domicilio = s.legal.domicilio;
+  else t.domicilio = "Barcelona, España";
   return t;
 }
