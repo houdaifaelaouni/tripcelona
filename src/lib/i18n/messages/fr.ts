@@ -720,4 +720,7 @@ export const fr: Dictionary = {
   "Escribir una reseña": "Écrire un avis",
   "Reseña de Google": "Avis Google",
   "{n} reseñas en Google": "{n} avis sur Google",
+  "Revisa bien tu email: te enviaremos ahí tu billete, que tendrás que mostrar el día de la excursión.": "Vérifiez bien votre e-mail : nous y enverrons votre billet, que vous devrez présenter le jour de l'excursion.",
+  "Cancelación gratuita hasta 14 días antes del viaje (reembolso del 100 %).": "Annulation gratuite jusqu'à 14 jours avant le voyage (remboursement à 100 %).",
+  "A partir de entonces, no hay reembolso.": "Passé ce délai, aucun remboursement.",
 };

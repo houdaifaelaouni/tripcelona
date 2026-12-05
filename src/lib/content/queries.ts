@@ -45,6 +45,8 @@ export type Review = {
   source: string;
   rating: number | null;
   text: string;
+  /** The trip the review talks about; null for a review of Tripcelona in general. */
+  tourId: string | null;
 };
 
 export type Faq = { id: string; category: string | null; question: string; answer: string };
@@ -207,10 +209,10 @@ export async function getApprovedReviews(): Promise<Review[]> {
   cacheLife("hours");
   const { data, error } = await createPublicClient()
     .from("reviews")
-    .select("id, author, source, rating, text")
+    .select("id, author, source, rating, text, tour_id")
     .eq("status", "approved")
     .order("created_at", { ascending: false })
     .limit(12);
   if (error) throw new Error(`Failed to load reviews: ${error.message}`);
-  return data ?? [];
+  return (data ?? []).map(({ tour_id, ...r }) => ({ ...r, tourId: tour_id }));
 }

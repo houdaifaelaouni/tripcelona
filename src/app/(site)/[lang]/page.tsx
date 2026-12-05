@@ -12,7 +12,7 @@ import {
 } from "@/components/home/landing";
 import { ContactSection } from "@/components/home/sections";
 import { Testimonials } from "@/components/home/testimonials";
-import { isGoogleReview } from "@/lib/content/reviews";
+import { isGoogleReview, uniqueReviews } from "@/lib/content/reviews";
 import { getApprovedReviews, getPublishedFaqs } from "@/lib/content/queries";
 import { createT } from "@/lib/i18n/translate";
 import { pageMeta } from "@/lib/i18n/seo";
@@ -143,7 +143,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         locale={locale}
       />
       <Testimonials
-        reviews={reviews.filter(isGoogleReview)}
+        reviews={uniqueReviews(reviews.filter(isGoogleReview))}
         reviewUrl={site.reviewUrl}
         summary={GOOGLE_RATING}
         locale={locale}
